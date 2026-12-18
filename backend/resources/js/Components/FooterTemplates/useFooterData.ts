@@ -52,36 +52,35 @@ export interface FooterData {
   template: string;
 }
 
-/**
- * Footer navigation. Dedicated routes use real paths; homepage-only sections
- * use `/#anchor` so they still resolve when the footer is shown on a
- * standalone page. `#contact` stays in-page because every public page renders
- * the inquiry section.
- */
+const PRUNED_ANCHORS = new Set(['/#architecture', '#architecture', '/#tech', '#tech', '/#metrics', '#metrics']);
+
 const DEFAULT_COLUMNS: FooterColumn[] = [
   {
-    title: 'Navigation',
+    title: 'Company',
     links: [
       { label: 'Services', href: '/services' },
       { label: 'Selected Work', href: '/work' },
-      { label: 'Engineering Blog', href: '/blog' },
-      { label: 'Architecture', href: '/#architecture' },
-      { label: 'Tech Ecosystem', href: '/#tech' },
-      { label: 'Lifecycle Process', href: '/#process' },
-      { label: 'Principles', href: '/#about' },
-      { label: 'FAQ & Engagement', href: '/#faq' },
-      { label: 'Start Project', href: '#contact' },
+      { label: 'Company Profile (PDF)', href: '/company-profile' },
+      { label: 'Blog', href: '/blog' },
+    ],
+  },
+  {
+    title: 'Working Together',
+    links: [
+      { label: 'How We Work', href: '/#process' },
+      { label: 'Client Outcomes', href: '/#testimonials' },
+      { label: 'Common Questions', href: '/#faq' },
+      { label: 'Start a Project', href: '/#contact' },
     ],
   },
 ];
 
 const DEFAULT_ECOSYSTEM: FooterLink[] = [
-  { label: 'Engineering Studio', href: 'https://devcenterpoint.com', note: 'devcenterpoint.com' },
-  { label: 'AI Applied Studio', href: 'https://devcenterpoint.ai.studio', note: 'devcenterpoint.ai', accent: 'emerald' },
-  { label: 'Enterprise ERP Demo', href: 'https://demoerp.devcenterpoint.com', note: 'demoerp', accent: 'blue' },
-  { label: 'Healthcare Serial Manager', href: 'https://serial.ferozamedicinecorner.com', note: 'serial', accent: 'emerald' },
-  { label: 'Road Safety Movement', href: 'https://roadsafetymovement.org', note: 'roadsafety' },
-  { label: 'Qttenzy Smart Attendance', href: 'https://qttenzy.vercel.app', note: 'qttenzy' },
+  { label: 'DevCenterPoint Website', href: 'https://devcenterpoint.com', note: 'devcenterpoint.com' },
+  { label: 'ERP Software Demo', href: 'https://demoerp.devcenterpoint.com', note: 'Live preview' },
+  { label: 'Clinic Queue Manager', href: 'https://serial.ferozamedicinecorner.com', note: 'Live system' },
+  { label: 'Road Safety Movement', href: 'https://roadsafetymovement.org', note: 'Live platform' },
+  { label: 'Qttenzy Smart Attendance', href: 'https://qttenzy.vercel.app', note: 'Live demo' },
 ];
 
 function parseJson<T>(raw: string | undefined, fallback: T): T {
@@ -99,82 +98,62 @@ function parseJson<T>(raw: string | undefined, fallback: T): T {
 export function useFooterData(): FooterData {
   const cms = useCms();
 
-  const whatsappNumber = cms.getSetting('whatsapp_number', '+8801988383323').replace(/[^0-9]/g, '');
+  const rawPhone = cms.getSetting('whatsapp_number', '+880 1614-430525');
+  const whatsappNumber = rawPhone.replace(/[^0-9]/g, '');
   const whatsappMessage = encodeURIComponent(
-    cms.getSetting('whatsapp_prefill_message', 'Hi DevCenterPoint, I would like to discuss engineering a digital product.')
+    cms.getSetting('whatsapp_prefill_message', "Hi DevCenterPoint, I'd like to discuss a software project.")
   );
 
-  const columns = parseJson<FooterColumn[]>(cms.getSetting('footer_columns', ''), DEFAULT_COLUMNS);
+  const rawColumns = parseJson<FooterColumn[]>(cms.getSetting('footer_columns', ''), DEFAULT_COLUMNS);
+  const cleanedColumns = rawColumns
+    .map((col) => ({
+      ...col,
+      links: Array.isArray(col.links)
+        ? col.links.filter((link) => !PRUNED_ANCHORS.has(link.href))
+        : [],
+    }))
+    .filter((col) => col.links.length > 0);
+
   const ecosystemLinks = parseJson<FooterLink[]>(cms.getSetting('footer_ecosystem_links', ''), DEFAULT_ECOSYSTEM);
   const bookingUrl = cms.getSetting('booking_url', 'https://cal.com/devcenterpoint');
 
-  const socialLinkedin = cms.getSetting('social_linkedin', 'https://www.linkedin.com/company/devcenterpoint');
+  const socialLinkedin = cms.getSetting('social_linkedin', 'https://linkedin.com/company/devcenterpoint');
   const socialGithub = cms.getSetting('social_github', 'https://github.com/DevCenterPoint');
-  const socialX = cms.getSetting('social_x', cms.getSetting('social_twitter', 'https://x.com/DevCenterPoint'));
-  const socialYoutube = cms.getSetting('social_youtube', 'https://youtube.com/@DevCenterPoint');
-  const socialInstagram = cms.getSetting('social_instagram', 'https://www.instagram.com/devcenterpoint/');
-  const socialFacebook = cms.getSetting('social_facebook', 'https://facebook.com/DevCenterPoint');
+  const socialX = cms.getSetting('social_x', cms.getSetting('social_twitter', ''));
+  const socialYoutube = cms.getSetting('social_youtube', '');
+  const socialInstagram = cms.getSetting('social_instagram', '');
+  const socialFacebook = cms.getSetting('social_facebook', '');
 
   const rawSocials: SocialChannel[] = [
-    {
-      name: 'LinkedIn',
-      handle: '/company/devcenterpoint',
-      url: socialLinkedin,
-      platform: 'linkedin',
-    },
-    {
-      name: 'GitHub',
-      handle: '@DevCenterPoint',
-      url: socialGithub,
-      platform: 'github',
-    },
-    {
-      name: 'X (Twitter)',
-      handle: '@DevCenterPoint',
-      url: socialX,
-      platform: 'x',
-    },
-    {
-      name: 'YouTube',
-      handle: '@DevCenterPoint',
-      url: socialYoutube,
-      platform: 'youtube',
-    },
-    {
-      name: 'Instagram',
-      handle: '@devcenterpoint',
-      url: socialInstagram,
-      platform: 'instagram',
-    },
-    {
-      name: 'Facebook',
-      handle: '/DevCenterPoint',
-      url: socialFacebook,
-      platform: 'facebook',
-    },
+    { name: 'LinkedIn', handle: '/company/devcenterpoint', url: socialLinkedin, platform: 'linkedin' },
+    { name: 'GitHub', handle: '@DevCenterPoint', url: socialGithub, platform: 'github' },
+    { name: 'X', handle: '@DevCenterPoint', url: socialX, platform: 'x' },
+    { name: 'YouTube', handle: '@DevCenterPoint', url: socialYoutube, platform: 'youtube' },
+    { name: 'Instagram', handle: '@devcenterpoint', url: socialInstagram, platform: 'instagram' },
+    { name: 'Facebook', handle: '/DevCenterPoint', url: socialFacebook, platform: 'facebook' },
   ];
 
   const socialNetwork = rawSocials.filter((item) => Boolean(item.url));
 
   return {
-    brandName: cms.getSetting('site_name', 'DevCenterPoint Studio'),
+    brandName: cms.getSetting('site_name', 'DevCenterPoint'),
     bio: cms.getSetting(
       'footer_bio',
-      'DevCenterPoint is a custom software engineering studio building cloud architectures, high-performance web systems, and applied AI workflows.'
+      'Business automation, custom software, and intelligent systems built for real business operations—with full source code ownership.'
     ),
-    statusLabel: cms.getSetting('footer_status_label', 'ALL SYSTEMS OPERATIONAL (2026)'),
-    contactEmail: cms.getSetting('contact_email', 'contact@devcenterpoint.com'),
-    contactPhone: cms.getSetting('whatsapp_number', '+8801988383323'),
+    statusLabel: cms.getSetting('footer_status_label', 'Accepting new projects'),
+    contactEmail: cms.getSetting('contact_email', 'hello@devcenterpoint.com'),
+    contactPhone: rawPhone,
     whatsappUrl: `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`,
-    address: cms.getSetting('studio_location', 'Global Software Studio & Scalable Systems Lab'),
+    address: cms.getSetting('studio_location', 'Dhaka, Bangladesh · Serving global teams'),
     copyrightText: cms.getSetting('footer_copyright_text', ''),
-    tagline: cms.getSetting('footer_tagline', 'Designed with intent. Engineered with purpose.'),
-    columns: columns.length > 0 ? columns : DEFAULT_COLUMNS,
+    tagline: cms.getSetting('footer_tagline', 'We turn inefficient business processes into software.'),
+    columns: cleanedColumns.length > 0 ? cleanedColumns : DEFAULT_COLUMNS,
     ecosystemLinks: ecosystemLinks.length > 0 ? ecosystemLinks : DEFAULT_ECOSYSTEM,
     bookingUrl,
-    bookingLabel: cms.getSetting('booking_cta_label', 'Book a Meeting'),
+    bookingLabel: cms.getSetting('booking_cta_label', 'Book a Call'),
     showBooking: cms.getSetting('booking_in_footer', 'true') !== 'false' && bookingUrl !== '',
-    founderName: cms.getSetting('founder_name', 'Mushfiq'),
+    founderName: cms.getSetting('founder_name', 'Mushfiqur Rahman Aayan'),
     founderUrl: cms.getSetting('founder_portfolio_url', 'https://buildwithmushfiq.vercel.app'),
     githubUrl: socialGithub,
     socialGithub,

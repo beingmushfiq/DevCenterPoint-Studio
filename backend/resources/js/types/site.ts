@@ -42,7 +42,7 @@ export interface TechIntegrationPattern {
 
 export interface TechItem {
   name: string;
-  category: 'Frontend' | 'Backend' | 'Data' | 'Infrastructure' | 'Realtime' | 'AI / ML';
+  category: 'Frontend' | 'Backend' | 'Data' | 'Infrastructure' | 'Realtime' | 'AI / ML' | 'Integrations';
   role: string;
   version?: string;
   codeSnippet?: string;

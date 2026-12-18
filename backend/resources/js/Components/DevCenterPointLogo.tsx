@@ -75,19 +75,18 @@ export const DevCenterPointLogo: React.FC<DevCenterPointLogoProps> = ({
       >
         <defs>
           <linearGradient id="dcp-p-grad" x1="240" y1="120" x2="380" y2="340" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#2563EB" />
-            <stop offset="60%" stopColor="#1D4ED8" />
-            <stop offset="100%" stopColor="#1E40AF" />
+            <stop offset="0%" stopColor="#2E4AF9" />
+            <stop offset="100%" stopColor="#1E3AD6" />
           </linearGradient>
 
           <radialGradient id="dcp-iris-grad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(254 240) rotate(45) scale(38)">
-            <stop offset="0%" stopColor="#60A5FA" />
-            <stop offset="45%" stopColor="#2563EB" />
-            <stop offset="100%" stopColor="#1E3A8A" />
+            <stop offset="0%" stopColor="#59BFD1" />
+            <stop offset="55%" stopColor="#2E4AF9" />
+            <stop offset="100%" stopColor="#000F26" />
           </radialGradient>
         </defs>
 
-        {/* 1. Left 'D' - theme adaptive (White on dark, Navy Charcoal on light) */}
+        {/* 1. Left 'D' - Brand Kit slate/obsidian on light, warm alabaster/slate on dark */}
         <path
           d="M 120 100 
              L 255 100 
@@ -101,7 +100,7 @@ export const DevCenterPointLogo: React.FC<DevCenterPointLogoProps> = ({
              C 285 340, 310 305, 310 250 
              C 310 195, 285 160, 245 160 
              Z"
-          className="fill-[#0E131F] dark:fill-white transition-colors duration-300"
+          className="fill-[#000F26] dark:fill-[#E9E3D8] transition-colors duration-300"
         />
 
         {/* 2. Right 'P' Loop with Pointer Tail */}
@@ -122,11 +121,11 @@ export const DevCenterPointLogo: React.FC<DevCenterPointLogoProps> = ({
           cy="246"
           r="58"
           fill="#FFFFFF"
-          stroke="#0E131F"
-          strokeWidth="5"
+          stroke="#000F26"
+          strokeWidth="6"
         />
 
-        {/* 4. Inner Center Point Blue Sphere */}
+        {/* 4. Inner Center Point Lens Sphere */}
         <circle
           cx="260"
           cy="246"
@@ -134,13 +133,13 @@ export const DevCenterPointLogo: React.FC<DevCenterPointLogoProps> = ({
           fill="url(#dcp-iris-grad)"
         />
 
-        {/* 5. Specular Reflection Highlight on Sphere */}
+        {/* 5. Specular System Cyan Highlight */}
         <circle
           cx="249"
           cy="235"
-          r="8"
-          fill="#93C5FD"
-          opacity="0.9"
+          r="9"
+          fill="#59BFD1"
+          opacity="0.95"
         />
 
         {/* 6. Angled Code Brackets </> inside the P Loop */}
@@ -164,12 +163,12 @@ export const DevCenterPointLogo: React.FC<DevCenterPointLogoProps> = ({
       <div className={`flex items-center gap-2.5 group cursor-pointer ${className}`}>
         <LogoMark />
         <div className="flex flex-col">
-          <span className={`font-black tracking-tight leading-none ${currentSize.text}`}>
-            <span className="text-blue-600 dark:text-blue-500">DevCenter</span><span className="text-[#0E131F] dark:text-white">Point</span>
+          <span className={`font-bold tracking-tight leading-none text-[#19232D] dark:text-[#E9E3D8] ${currentSize.text}`}>
+            DevCenterPoint
           </span>
           {showTagline && (
-            <span className="text-[7.5px] font-bold text-slate-500 dark:text-slate-400 tracking-[0.2em] uppercase mt-1">
-              CODE. BUILD. DEPLOY. SCALE.
+            <span className="text-[10px] font-medium text-[#64748B] dark:text-[#8392A5] mt-1">
+              Custom Business Software
             </span>
           )}
         </div>
@@ -183,12 +182,12 @@ export const DevCenterPointLogo: React.FC<DevCenterPointLogoProps> = ({
       <div className={`flex flex-col items-center text-center group ${className}`}>
         <LogoMark customSize={size === 'xl' ? 96 : 84} />
         <div className="mt-4">
-          <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight">
-            <span className="text-blue-600 dark:text-blue-500">DevCenter</span><span className="text-[#0E131F] dark:text-white">Point</span>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-[#19232D] dark:text-[#E9E3D8]">
+            DevCenterPoint
           </h2>
           {showTagline && (
-            <p className="mt-2 text-xs sm:text-sm font-black tracking-[0.28em] text-slate-700 dark:text-slate-300 uppercase">
-              CODE. BUILD. DEPLOY. SCALE.
+            <p className="mt-2 text-xs sm:text-sm font-medium text-[#475569] dark:text-[#B8C2CC]">
+              We turn inefficient business processes into software.
             </p>
           )}
         </div>
@@ -196,20 +195,17 @@ export const DevCenterPointLogo: React.FC<DevCenterPointLogoProps> = ({
     );
   }
 
-  // Default horizontal layout (matching logo-horizontal.svg)
+  // Default horizontal layout (matching Brand Kit horizontal lockups)
   return (
-    <div className={`flex items-center gap-3.5 group cursor-pointer ${className}`}>
+    <div className={`flex items-center gap-2.5 group cursor-pointer ${className}`}>
       <LogoMark />
       <div className="flex flex-col">
-        <div className={`font-black tracking-tight leading-none flex items-center ${currentSize.text}`}>
-          <span className="inline-flex items-baseline">
-            <span className="text-blue-600 dark:text-blue-500">DevCenter</span><span className="text-[#0E131F] dark:text-white">Point</span>
-          </span>
-          <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10B981] ml-1.5"></span>
+        <div className={`font-bold tracking-tight leading-none flex items-center text-[#19232D] dark:text-[#E9E3D8] ${currentSize.text}`}>
+          <span>DevCenterPoint</span>
         </div>
         {showTagline && (
-          <span className={`font-black tracking-[0.24em] text-slate-700 dark:text-slate-400 uppercase mt-1 ${currentSize.sub}`}>
-            CODE. BUILD. DEPLOY. SCALE.
+          <span className={`font-medium text-[#64748B] dark:text-[#8392A5] mt-1 ${currentSize.sub}`}>
+            Business automation · Custom software · Intelligent systems
           </span>
         )}
       </div>

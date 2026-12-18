@@ -47,7 +47,6 @@ export default defineConfig(({ isSsrBuild }) => ({
                       manualChunks: {
                           'vendor-react': ['react', 'react-dom', '@inertiajs/react'],
                           'vendor-motion': ['framer-motion', 'motion'],
-                          'vendor-charts': ['recharts'],
                           'vendor-ui': ['lucide-react', '@headlessui/react', 'clsx', 'tailwind-merge'],
                       },
                   },

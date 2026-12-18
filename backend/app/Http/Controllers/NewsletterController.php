@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\SendServerTrackingEventJob;
 use App\Mail\NewsletterWelcomeMail;
 use App\Models\NewsletterSubscriber;
 use Illuminate\Http\JsonResponse;
@@ -21,6 +22,11 @@ class NewsletterController extends Controller
     {
         $validated = $request->validate([
             'email' => 'required|email|max:150',
+            'tracking_event_id' => 'nullable|string|max:100',
+            'event_source_url' => 'nullable|string|max:1000',
+            'fbp' => 'nullable|string|max:255',
+            'fbc' => 'nullable|string|max:255',
+            'ga_client_id' => 'nullable|string|max:100',
         ]);
 
         $email = strtolower(trim($validated['email']));
@@ -28,12 +34,15 @@ class NewsletterController extends Controller
         $subscriber = NewsletterSubscriber::where('email', $email)->first();
 
         if ($subscriber) {
-            if ($subscriber->status === 'unsubscribed') {
+            $wasUnsubscribed = $subscriber->status === 'unsubscribed';
+            if ($wasUnsubscribed) {
                 $subscriber->update([
                     'status' => 'subscribed',
                     'unsubscribed_at' => null,
                 ]);
+                $this->dispatchNewsletterTracking($request, $validated, $subscriber->email);
             }
+
             return response()->json([
                 'success' => true,
                 'id' => $subscriber->id,
@@ -54,6 +63,8 @@ class NewsletterController extends Controller
         } catch (\Throwable $mailErr) {
             Log::warning('Welcome newsletter email skipped or failed: ' . $mailErr->getMessage());
         }
+
+        $this->dispatchNewsletterTracking($request, $validated, $subscriber->email);
 
         return response()->json([
             'success' => true,
@@ -80,5 +91,38 @@ class NewsletterController extends Controller
             'email' => $subscriber ? $subscriber->email : null,
             'success' => (bool) $subscriber,
         ]);
+    }
+
+    /**
+     * @param  array<string, mixed>  $validated
+     */
+    private function dispatchNewsletterTracking(Request $request, array $validated, string $email): void
+    {
+        try {
+            $eventId = ! empty($validated['tracking_event_id'])
+                ? (string) $validated['tracking_event_id']
+                : (string) Str::uuid();
+
+            SendServerTrackingEventJob::dispatchAccordingToConfig([
+                'meta_event_name' => 'Subscribe',
+                'ga4_event_name' => 'sign_up',
+                'event_id' => $eventId,
+                'event_time' => time(),
+                'event_source_url' => $validated['event_source_url'] ?? $request->headers->get('referer') ?? url('/'),
+                'email' => $email,
+                'ip_address' => $request->ip(),
+                'user_agent' => $request->userAgent(),
+                'fbp' => $validated['fbp'] ?? $request->cookie('_fbp'),
+                'fbc' => $validated['fbc'] ?? $request->cookie('_fbc'),
+                'ga_client_id' => $validated['ga_client_id'] ?? $request->cookie('_ga'),
+                'method' => 'newsletter',
+                'custom_data' => [
+                    'content_name' => 'Engineering Dispatch Newsletter',
+                    'content_category' => 'Newsletter',
+                ],
+            ]);
+        } catch (\Throwable $trackErr) {
+            Log::warning('Newsletter server tracking dispatch skipped or failed: ' . $trackErr->getMessage());
+        }
     }
 }

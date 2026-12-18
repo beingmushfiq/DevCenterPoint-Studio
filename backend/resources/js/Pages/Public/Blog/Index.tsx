@@ -48,10 +48,11 @@ export default function BlogIndex(props: BlogIndexProps) {
   return (
     <PublicPageShell
       cms={props}
+      breadcrumbs={[{ name: 'Blog', path: '/blog' }]}
       meta={{
-        title: 'Engineering Blog — Software, ERP & AI Notes | DevCenterPoint',
+        title: 'Articles & Practical Guides — Software & Automation | DevCenterPoint',
         description:
-          'Practical notes on custom software strategy, Laravel and React engineering, ERP delivery and applied AI — written from real production projects in Bangladesh.',
+          'Plain-English guides on business automation, custom software, ERP workflows, and applied AI—written from real projects by DevCenterPoint in Dhaka, Bangladesh.',
         canonicalPath: '/blog',
       }}
       extraJsonLd={({ origin, canonicalUrl }) =>
@@ -76,9 +77,9 @@ export default function BlogIndex(props: BlogIndexProps) {
       }
     >
       <PageMasthead
-        eyebrow="Engineering Blog"
-        title="Notes From Production Software"
-        description="Strategy breakdowns and engineering write-ups from the systems we ship — written for buyers and technical leads, not for search engines."
+        eyebrow="Articles & Guides"
+        title="Practical Guides for Growing Teams"
+        description="Plain-English notes on custom software, workflow automation, and lessons from systems we build."
         crumbs={[{ label: 'Blog' }]}
       >
         {categories.length > 1 && (

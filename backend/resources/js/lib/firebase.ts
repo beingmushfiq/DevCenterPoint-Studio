@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { InquiryFormData } from '../types';
+import { getTrackingContext } from './tracking';
 
 export interface StoredInquiryPayload extends InquiryFormData {
   submittedAt: string;
@@ -10,10 +11,15 @@ export interface StoredInquiryPayload extends InquiryFormData {
 /**
  * Submits a new project inquiry to the Laravel backend API
  */
-export async function submitProjectInquiry(formData: InquiryFormData): Promise<{
+export async function submitProjectInquiry(
+  formData: InquiryFormData,
+  trackingEventId?: string
+): Promise<{
   id: string;
   referenceNumber: string;
 }> {
+  const tracking = getTrackingContext(trackingEventId);
+
   const response = await axios.post('/inquiry', {
     name: formData.name.trim(),
     email: formData.email.trim().toLowerCase(),
@@ -25,6 +31,7 @@ export async function submitProjectInquiry(formData: InquiryFormData): Promise<{
       ? formData.description.trim()
       : `Inquiry for ${formData.projectType}`,
     selected_tech: formData.selectedTech || [],
+    ...tracking,
   });
 
   return {
@@ -43,11 +50,15 @@ export interface NewsletterSubscriptionResult {
  */
 export async function subscribeToNewsletter(
   email: string,
-  _source = 'newsletter_component'
+  _source = 'newsletter_component',
+  trackingEventId?: string
 ): Promise<NewsletterSubscriptionResult> {
   const normalizedEmail = email.trim().toLowerCase();
+  const tracking = getTrackingContext(trackingEventId);
+
   const response = await axios.post('/newsletter/subscribe', {
     email: normalizedEmail,
+    ...tracking,
   });
 
   return {

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
+use App\Services\Tracking\TrackingConfig;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -48,7 +49,12 @@ class AdminSettingController extends Controller
      */
     public function update(Request $request): RedirectResponse
     {
-        $data = $request->except(['_token', '_method', ...self::APPEARANCE_KEYS]);
+        $data = $request->except([
+            '_token',
+            '_method',
+            ...self::APPEARANCE_KEYS,
+            ...TrackingConfig::TRACKING_KEYS,
+        ]);
 
         foreach ($data as $key => $value) {
             // Guard against arbitrary parameter injection; accept only canonical snake_case keys

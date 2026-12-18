@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Github, Mail, MapPin, ExternalLink, User, Calendar } from 'lucide-react';
+import { ArrowUp, Mail, MapPin, Phone, Calendar, FileText } from 'lucide-react';
 import { DevCenterPointLogo } from '../DevCenterPointLogo';
 import { SocialIcon } from '../SocialIcons';
 import { useFooterData } from './useFooterData';
@@ -7,76 +7,59 @@ import { useFooterData } from './useFooterData';
 export const FooterFourColumn: React.FC = () => {
   const footer = useFooterData();
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
-    <footer className="bg-[var(--bg-canvas)] text-[var(--text-ink)] border-t hairline-border font-sans pt-16 pb-24 sm:pb-16 relative transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b hairline-border">
-          <div className="md:col-span-4 space-y-4">
-            <DevCenterPointLogo variant="horizontal" size="lg" showTagline={true} />
+    <footer className="bg-[var(--bg-canvas)] text-[#19232D] dark:text-[#E9E3D8] border-t hairline-border font-sans pt-16 pb-28 md:pb-14 relative transition-colors duration-300 print:hidden">
+      <div className="amber-rule absolute top-0 inset-x-0" aria-hidden="true" />
 
-            <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed max-w-sm font-normal">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b hairline-border">
+          {/* Brand Column */}
+          <div className="md:col-span-4 space-y-5">
+            <DevCenterPointLogo variant="horizontal" size="md" showTagline={false} />
+
+            <p className="text-sm text-[#475569] dark:text-[#B8C2CC] leading-relaxed max-w-sm">
               {footer.bio}
             </p>
 
-            <div className="pt-2 flex items-center gap-2 text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="uppercase tracking-widest text-[10px]">{footer.statusLabel}</span>
-            </div>
+            <p className="text-xs font-medium text-[#64748B] dark:text-[#8392A5]">
+              Business automation · Custom software · Intelligent systems.
+            </p>
 
-            {footer.showBooking && (
-              <div className="pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              {footer.showBooking && (
                 <a
                   href={footer.bookingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="editorial-btn-primary inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold"
+                  className="editorial-btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs"
                 >
                   <Calendar className="w-3.5 h-3.5" />
                   <span>{footer.bookingLabel}</span>
-                  <ExternalLink className="w-3 h-3 opacity-70" />
                 </a>
-              </div>
-            )}
-
-            <div className="pt-2 flex flex-wrap items-center gap-2 text-xs">
-              <a
-                href={footer.founderUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] text-[var(--text-ink)] hover:text-[var(--accent-primary)] border hairline-border hover:border-[var(--accent-primary)] transition-colors font-mono font-bold text-[11px]"
-              >
-                <User className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
-                <span>Founder Portfolio</span>
-                <ExternalLink className="w-3 h-3 text-[var(--text-muted)]" />
-              </a>
+              )}
 
               <a
-                href={footer.socialGithub}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] text-[var(--text-ink)] hover:text-[var(--accent-primary)] border hairline-border hover:border-[var(--accent-primary)] transition-colors font-mono font-bold text-[11px]"
+                href="/company-profile"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border hairline-border bg-[var(--bg-subtle)] text-[#19232D] dark:text-[#E9E3D8] hover:border-[#D99B54] text-xs font-semibold transition-colors"
               >
-                <Github className="w-3.5 h-3.5 text-[var(--text-ink)]" />
-                <span>GitHub</span>
+                <FileText className="w-3.5 h-3.5 text-[#D99B54]" />
+                <span>Company Profile</span>
               </a>
             </div>
           </div>
 
+          {/* Sitemap Columns */}
           {footer.columns.map((column) => (
-            <div key={column.title} className="md:col-span-2 space-y-3">
-              <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)]">
+            <div key={column.title} className="md:col-span-2 space-y-3.5">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#19232D] dark:text-[#E9E3D8]">
                 {column.title}
               </div>
-              <ul className="space-y-2 text-xs text-[var(--text-muted)] font-medium">
+              <ul className="space-y-2.5 text-sm text-[#475569] dark:text-[#B8C2CC]">
                 {column.links.map((link) => (
                   <li key={`${link.label}-${link.href}`}>
                     <a
                       href={link.href}
-                      className="hover:text-[var(--accent-primary)] transition-colors"
+                      className="hover:text-[#2E4AF9] dark:hover:text-[#59BFD1] transition-colors"
                     >
                       {link.label}
                     </a>
@@ -86,101 +69,70 @@ export const FooterFourColumn: React.FC = () => {
             </div>
           ))}
 
-          <div className="md:col-span-3 space-y-3">
-            <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)]">
-              Studio Network
+          {/* Direct Contact */}
+          <div className="md:col-span-4 space-y-3.5 text-sm text-[#475569] dark:text-[#B8C2CC]">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#19232D] dark:text-[#E9E3D8]">
+              Contact
             </div>
-            <div className="space-y-1.5">
-              {footer.socialNetwork.map((channel) => (
-                <a
-                  key={channel.name}
-                  href={channel.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center justify-between px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border hairline-border hover:border-[var(--accent-primary)] transition-all"
-                >
-                  <div className="flex items-center gap-2 min-w-0">
-                    <SocialIcon
-                      name={channel.platform}
-                      className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] transition-colors shrink-0"
-                    />
-                    <span className="text-xs font-semibold text-[var(--text-ink)] group-hover:text-[var(--accent-primary)] transition-colors truncate">
-                      {channel.name}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1 shrink-0 ml-2">
-                    <span className="text-[10px] font-mono text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] transition-colors">
-                      {channel.handle}
-                    </span>
-                    <ExternalLink className="w-2.5 h-2.5 text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div className="md:col-span-3 space-y-3 text-xs text-[var(--text-muted)] font-medium">
-            <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)]">
-              Engineering Hub
-            </div>
-            <div className="flex items-start gap-2">
-              <MapPin className="w-4 h-4 text-[var(--accent-primary)] shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2.5">
+              <MapPin className="w-4 h-4 text-[#59BFD1] shrink-0 mt-0.5" />
               <span>{footer.address}</span>
             </div>
-            <div className="flex items-center gap-2 pt-0.5">
-              <Mail className="w-4 h-4 text-[var(--accent-primary)] shrink-0" />
+            <div className="flex items-center gap-2.5">
+              <Mail className="w-4 h-4 text-[#2E4AF9] dark:text-[#59BFD1] shrink-0" />
               <a
                 href={`mailto:${footer.contactEmail}`}
-                className="hover:text-[var(--accent-primary)] transition-colors"
+                className="hover:text-[#2E4AF9] dark:hover:text-[#59BFD1] transition-colors"
               >
                 {footer.contactEmail}
               </a>
             </div>
-            <div className="flex items-center gap-2 pt-0.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+            <div className="flex items-center gap-2.5">
+              <Phone className="w-4 h-4 text-[#D99B54] shrink-0" />
               <a
                 href={footer.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-emerald-600 dark:text-emerald-400 hover:underline transition-colors font-mono"
+                className="hover:text-[#2E4AF9] dark:hover:text-[#59BFD1] transition-colors"
               >
-                WhatsApp: {footer.contactPhone}
+                {footer.contactPhone} (WhatsApp)
               </a>
             </div>
-            <div className="pt-2 text-[11px] text-[var(--text-muted)] font-mono">
-              Direct engineering triage &lt; 24h
-            </div>
+
+            {footer.socialNetwork.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2 pt-3">
+                {footer.socialNetwork.map((channel) => (
+                  <a
+                    key={channel.name}
+                    href={channel.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={channel.name}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border hairline-border bg-[var(--bg-subtle)] text-xs font-medium text-[#475569] dark:text-[#B8C2CC] hover:text-[#2E4AF9] dark:hover:text-[#59BFD1] hover:border-[#2E4AF9]/40 transition-colors"
+                  >
+                    <SocialIcon name={channel.platform} className="w-3.5 h-3.5" />
+                    <span>{channel.name}</span>
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-[var(--text-muted)] text-center sm:text-left">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B] dark:text-[#8392A5]">
           <div>
-            {footer.copyrightText ? (
-              footer.copyrightText
-            ) : (
-              <>
-                © {new Date().getFullYear()} {footer.brandName}. Founded by{' '}
-                <a
-                  href={footer.founderUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[var(--text-ink)] hover:text-[var(--accent-primary)] transition-colors font-semibold underline"
-                >
-                  {footer.founderName}
-                </a>
-                . All rights reserved.
-              </>
-            )}
+            {footer.copyrightText || `© ${new Date().getFullYear()} ${footer.brandName}. All rights reserved.`}
           </div>
 
-          <div className="text-[var(--text-muted)] italic">
-            "{footer.tagline}"
+          <div className="text-[#475569] dark:text-[#B8C2CC] font-medium">
+            {footer.tagline}
           </div>
 
           <button
-            onClick={scrollToTop}
-            className="p-2.5 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--accent-primary)] text-[var(--text-ink)] hover:text-white border hairline-border hover:border-[var(--accent-primary)] transition-colors flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase cursor-pointer"
-            aria-label="Scroll to top"
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border hairline-border bg-[var(--bg-subtle)] text-[#19232D] dark:text-[#E9E3D8] hover:border-[#2E4AF9] hover:text-[#2E4AF9] dark:hover:text-[#59BFD1] transition-colors font-semibold cursor-pointer"
+            aria-label="Back to top"
           >
             <span>Top</span>
             <ArrowUp className="w-3.5 h-3.5" />

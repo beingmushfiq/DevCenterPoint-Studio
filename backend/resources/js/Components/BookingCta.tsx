@@ -3,6 +3,7 @@ import { Calendar } from 'lucide-react';
 import { twMerge } from 'tailwind-merge';
 import { useCms } from '../Context/CmsContext';
 import { soundEngine } from '../lib/soundEngine';
+import { trackScheduleBooking } from '../lib/tracking';
 
 interface BookingCtaProps {
   url?: string;
@@ -52,7 +53,10 @@ export const BookingCta: React.FC<BookingCtaProps> = ({
       href={bookingUrl}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => soundEngine.playClick()}
+      onClick={() => {
+        soundEngine.playClick();
+        trackScheduleBooking('booking_cta');
+      }}
       aria-label={bookingLabel}
       title={bookingLabel}
       className={twMerge(

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\SendServerTrackingEventJob;
 use App\Mail\InquiryConfirmationMail;
 use App\Mail\NewInquiryAdminNotification;
 use App\Models\Inquiry;
@@ -28,6 +29,11 @@ class InquiryController extends Controller
             'timeline' => 'required|string|max:50',
             'details' => 'required|string|max:5000',
             'selected_tech' => 'nullable|array',
+            'tracking_event_id' => 'nullable|string|max:100',
+            'event_source_url' => 'nullable|string|max:1000',
+            'fbp' => 'nullable|string|max:255',
+            'fbc' => 'nullable|string|max:255',
+            'ga_client_id' => 'nullable|string|max:100',
         ]);
 
         $randomSuffix = strtoupper(Str::random(8));
@@ -56,6 +62,37 @@ class InquiryController extends Controller
             Mail::to($inquiry->email)->send(new InquiryConfirmationMail($inquiry));
         } catch (\Throwable $mailErr) {
             Log::warning('Inquiry notification email skipped or failed: ' . $mailErr->getMessage());
+        }
+
+        // Dispatch server-side tracking (Meta CAPI Lead + GA4 MP generate_lead)
+        try {
+            $eventId = ! empty($validated['tracking_event_id'])
+                ? $validated['tracking_event_id']
+                : (string) Str::uuid();
+
+            SendServerTrackingEventJob::dispatchAccordingToConfig([
+                'meta_event_name' => 'Lead',
+                'ga4_event_name' => 'generate_lead',
+                'event_id' => $eventId,
+                'event_time' => time(),
+                'event_source_url' => $validated['event_source_url'] ?? $request->headers->get('referer') ?? url('/'),
+                'email' => $inquiry->email,
+                'name' => $inquiry->name,
+                'ip_address' => $request->ip(),
+                'user_agent' => $request->userAgent(),
+                'fbp' => $validated['fbp'] ?? $request->cookie('_fbp'),
+                'fbc' => $validated['fbc'] ?? $request->cookie('_fbc'),
+                'ga_client_id' => $validated['ga_client_id'] ?? $request->cookie('_ga'),
+                'method' => 'project_inquiry_builder',
+                'custom_data' => [
+                    'content_name' => implode(', ', $validated['project_types']),
+                    'content_category' => 'Project Inquiry',
+                    'budget_range' => $inquiry->budget_range,
+                    'reference_number' => $inquiry->reference_number,
+                ],
+            ]);
+        } catch (\Throwable $trackErr) {
+            Log::warning('Inquiry server tracking dispatch skipped or failed: ' . $trackErr->getMessage());
         }
 
         return response()->json([

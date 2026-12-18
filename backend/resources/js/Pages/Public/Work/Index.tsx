@@ -17,10 +17,11 @@ export default function WorkIndex(props: WorkIndexProps) {
   return (
     <PublicPageShell
       cms={props}
+      breadcrumbs={[{ name: 'Work', path: '/work' }]}
       meta={{
-        title: 'Case Studies — Software Projects & Products | DevCenterPoint',
+        title: 'Selected Work & Case Studies — DevCenterPoint',
         description:
-          'Explore DevCenterPoint case studies across ERP, healthcare, commerce and AI products, with the architecture decisions and measured outcomes behind each build.',
+          'Real software systems built by DevCenterPoint across business operations, healthcare clinics, retail, and commerce—with problems solved and outcomes delivered.',
         canonicalPath: '/work',
       }}
       extraJsonLd={({ origin, canonicalUrl }) =>
@@ -43,8 +44,8 @@ export default function WorkIndex(props: WorkIndexProps) {
     >
       <PageMasthead
         eyebrow="Selected Work"
-        title="Case Studies & Engineered Products"
-        description="Systems we designed, built and shipped. Each case study covers the problem, the architecture decision and the measured outcome — not just screenshots."
+        title="Case Studies & Delivered Systems"
+        description="Real web portals, business tools, and customer systems we built and launched—focused on the problems solved and practical outcomes delivered."
         crumbs={[{ label: 'Work' }]}
       />
 
@@ -119,9 +120,9 @@ export default function WorkIndex(props: WorkIndexProps) {
                         </div>
                       )}
 
-                      <span className="mt-auto inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-primary)]">
-                        <span>Read technical case study</span>
-                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
+                      <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-[#2E4AF9] dark:text-[#59BFD1]">
+                        <span>Read case study</span>
+                        <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" />
                       </span>
                     </div>
                   </Link>
@@ -132,13 +133,11 @@ export default function WorkIndex(props: WorkIndexProps) {
 
           <div className="mt-12 text-center">
             <a
-              href="https://devcenterpoint.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[var(--text-muted)] hover:text-[var(--accent-primary)] transition-colors"
+              href="/#contact"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2E4AF9] dark:text-[#59BFD1] hover:underline transition-colors"
             >
-              <span>Discuss a production engagement</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+              <span>Discuss a project with us</span>
+              <ExternalLink className="w-4 h-4" />
             </a>
           </div>
         </div>

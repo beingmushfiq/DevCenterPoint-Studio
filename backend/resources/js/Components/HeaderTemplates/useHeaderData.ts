@@ -22,29 +22,28 @@ export interface HeaderData {
   emailUrl: string;
   emailLabel: string;
   githubUrl: string;
+  linkedinUrl: string;
   founderUrl: string;
   template: string;
 }
 
-/**
- * Primary navigation. Entries that have a dedicated route use a real path so
- * search engines can follow them; homepage-only sections stay as `/#anchor`
- * so they still resolve when the header is rendered on a standalone page.
- */
+const PRUNED_ANCHORS = new Set(['/#architecture', '#architecture', '/#tech', '#tech', '/#metrics', '#metrics']);
+
 const DEFAULT_NAV_LINKS: NavLink[] = [
-  { label: 'Work', href: '/work' },
   { label: 'Services', href: '/services' },
+  { label: 'Work', href: '/work' },
+  { label: 'Company Profile', href: '/company-profile' },
   { label: 'Blog', href: '/blog' },
-  { label: 'Architecture', href: '/#architecture' },
-  { label: 'Process', href: '/#process' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 const DEFAULT_DRAWER_LINKS: NavLink[] = [
-  { label: 'Selected Work', href: '/work', note: '9 Production Systems' },
-  { label: 'Services & Capabilities', href: '/services', note: 'Full-stack & AI' },
-  { label: 'Engineering Blog', href: '/blog', note: 'Guides & Case Notes' },
-  { label: 'Sprint Methodology', href: '/#process', note: 'Discovery to Deployment' },
-  { label: 'Start Project Collaboration', href: '/#contact', note: 'Scope & Architecture Estimator' },
+  { label: 'Services', href: '/services', note: 'Automation, custom software & AI' },
+  { label: 'Selected Work', href: '/work', note: 'Delivered business systems' },
+  { label: 'Company Profile', href: '/company-profile', note: 'Executive overview & PDF' },
+  { label: 'Blog', href: '/blog', note: 'Practical guides & updates' },
+  { label: 'How We Work', href: '/#process', note: '4 clear steps to launch' },
+  { label: 'FAQ', href: '/#faq', note: 'Ownership, timelines & support' },
 ];
 
 function parseJson<T>(raw: string | undefined, fallback: T): T {
@@ -57,28 +56,39 @@ function parseJson<T>(raw: string | undefined, fallback: T): T {
   }
 }
 
+function sanitizeLinks(links: NavLink[], fallback: NavLink[]): NavLink[] {
+  const cleaned = links.filter((link) => !PRUNED_ANCHORS.has(link.href));
+  return cleaned.length > 0 ? cleaned : fallback;
+}
+
 export function useHeaderData(): HeaderData {
   const cms = useCms();
 
-  const whatsappNumber = cms.getSetting('whatsapp_number', '+8801988383323').replace(/[^0-9]/g, '');
+  const rawPhone = cms.getSetting('whatsapp_number', '+880 1614-430525');
+  const whatsappNumber = rawPhone.replace(/[^0-9]/g, '');
   const whatsappMessage = encodeURIComponent(
-    cms.getSetting('whatsapp_prefill_message', "Hi DevCenterPoint, I'd like to discuss a project")
+    cms.getSetting('whatsapp_prefill_message', "Hi DevCenterPoint, I'd like to discuss a software project.")
   );
 
-  const navLinks = parseJson<NavLink[]>(cms.getSetting('header_nav_links', ''), DEFAULT_NAV_LINKS);
+  const navLinks = sanitizeLinks(
+    parseJson<NavLink[]>(cms.getSetting('header_nav_links', ''), DEFAULT_NAV_LINKS),
+    DEFAULT_NAV_LINKS
+  );
   const bookingUrl = cms.getSetting('booking_url', 'https://cal.com/devcenterpoint');
+  const email = cms.getSetting('contact_email', 'hello@devcenterpoint.com');
 
   return {
     brandName: cms.getSetting('site_name', 'DevCenterPoint'),
-    navLinks: navLinks.length > 0 ? navLinks : DEFAULT_NAV_LINKS,
+    navLinks,
     bookingUrl,
-    bookingLabel: cms.getSetting('booking_cta_label', 'Book a Meeting'),
+    bookingLabel: cms.getSetting('booking_cta_label', 'Book a Call'),
     showBooking: cms.getSetting('booking_in_header', 'true') !== 'false' && bookingUrl !== '',
     whatsappUrl: `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`,
-    whatsappLabel: cms.getSetting('whatsapp_number', '+8801988383323'),
-    emailUrl: `mailto:${cms.getSetting('contact_email', 'contact@devcenterpoint.com')}`,
-    emailLabel: cms.getSetting('contact_email', 'contact@devcenterpoint.com'),
-    githubUrl: cms.getSetting('social_github', 'https://github.com/beingmushfiq'),
+    whatsappLabel: rawPhone,
+    emailUrl: `mailto:${email}`,
+    emailLabel: email,
+    githubUrl: cms.getSetting('social_github', 'https://github.com/DevCenterPoint'),
+    linkedinUrl: cms.getSetting('social_linkedin', 'https://linkedin.com/company/devcenterpoint'),
     founderUrl: cms.getSetting('founder_portfolio_url', 'https://buildwithmushfiq.vercel.app'),
     template: cms.getSetting('header_template', 'glass-pill'),
   };
@@ -86,5 +96,8 @@ export function useHeaderData(): HeaderData {
 
 export function useHeaderDrawerLinks(): NavLink[] {
   const cms = useCms();
-  return parseJson<NavLink[]>(cms.getSetting('header_drawer_links', ''), DEFAULT_DRAWER_LINKS);
+  return sanitizeLinks(
+    parseJson<NavLink[]>(cms.getSetting('header_drawer_links', ''), DEFAULT_DRAWER_LINKS),
+    DEFAULT_DRAWER_LINKS
+  );
 }

@@ -1,20 +1,9 @@
 import React from 'react';
-import {
-  X,
-  ArrowRight,
-  Zap,
-  Volume2,
-  VolumeX,
-  MessageCircle,
-  Mail,
-  Github,
-  Globe,
-} from 'lucide-react';
+import { X, ArrowRight, MessageCircle, Mail, FileText, PlayCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ThemeToggle } from '../ThemeToggle';
 import { DevCenterPointLogo } from '../DevCenterPointLogo';
 import { BookingCta } from '../BookingCta';
-import { soundEngine } from '../../lib/soundEngine';
 import { useHeaderData, useHeaderDrawerLinks, type NavLink } from './useHeaderData';
 
 interface HeaderMobileDrawerProps {
@@ -22,8 +11,8 @@ interface HeaderMobileDrawerProps {
   onClose: () => void;
   onNavigate: (href: string) => void;
   onOpenSandbox?: () => void;
-  isMuted: boolean;
-  onToggleSound: () => void;
+  isMuted?: boolean;
+  onToggleSound?: () => void;
 }
 
 export const HeaderMobileDrawer: React.FC<HeaderMobileDrawerProps> = ({
@@ -31,41 +20,42 @@ export const HeaderMobileDrawer: React.FC<HeaderMobileDrawerProps> = ({
   onClose,
   onNavigate,
   onOpenSandbox,
-  isMuted,
-  onToggleSound,
 }) => {
   const header = useHeaderData();
   const drawerLinks = useHeaderDrawerLinks();
 
   const renderLink = (item: NavLink) => (
-    <button
+    <a
       key={`${item.label}-${item.href}`}
-      type="button"
-      onClick={() => onNavigate(item.href)}
-      className="w-full text-left p-3 rounded-2xl hover:bg-slate-50 dark:hover:bg-[#1a1a1a] transition-all flex items-center justify-between group cursor-pointer"
+      href={item.href}
+      onClick={(e) => {
+        e.preventDefault();
+        onNavigate(item.href);
+      }}
+      className="w-full text-left px-3.5 py-3 rounded-2xl hover:bg-[var(--bg-subtle)] transition-colors flex items-center justify-between group"
     >
       <div>
-        <div className="text-base font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+        <div className="text-base font-semibold text-[#19232D] dark:text-[#E9E3D8] group-hover:text-[#2E4AF9] dark:group-hover:text-[#59BFD1] transition-colors">
           {item.label}
         </div>
         {item.note && (
-          <div className="text-[11px] text-slate-500 dark:text-slate-400">{item.note}</div>
+          <div className="text-xs text-[#64748B] dark:text-[#8392A5] mt-0.5">{item.note}</div>
         )}
       </div>
-      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:translate-x-1 group-hover:text-blue-600 transition-all" />
-    </button>
+      <ArrowRight className="w-4 h-4 text-[#64748B] group-hover:translate-x-0.5 group-hover:text-[#2E4AF9] dark:group-hover:text-[#59BFD1] transition-all shrink-0" />
+    </a>
   );
 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 overflow-hidden flex justify-end">
+        <div className="fixed inset-0 z-50 overflow-hidden flex justify-end print:hidden">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-slate-950/50 backdrop-blur-xs cursor-pointer"
+            className="absolute inset-0 bg-[#000F26]/50 backdrop-blur-xs cursor-pointer"
           />
 
           <motion.aside
@@ -73,163 +63,114 @@ export const HeaderMobileDrawer: React.FC<HeaderMobileDrawerProps> = ({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-            className="relative w-full sm:w-96 max-w-full h-full bg-white dark:bg-[#121212] text-slate-900 dark:text-white border-l border-slate-200 dark:border-[#242424] shadow-2xl p-6 flex flex-col justify-between overflow-y-auto"
+            aria-label="Mobile Navigation"
+            className="relative w-full sm:w-96 max-w-full h-full bg-white dark:bg-[#000F26] text-[#19232D] dark:text-[#E9E3D8] border-l hairline-border shadow-2xl p-6 flex flex-col justify-between overflow-y-auto"
           >
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-[#222222]">
-              <div className="flex items-center gap-2">
-                <DevCenterPointLogo variant="compact" size="sm" showTagline={false} />
-                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 font-mono">
-                  Studio Index
-                </span>
-              </div>
-
+            <div className="flex items-center justify-between pb-4 border-b hairline-border">
+              <DevCenterPointLogo variant="compact" size="sm" showTagline={false} />
               <button
                 type="button"
                 onClick={onClose}
-                className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+                className="p-2 rounded-full hover:bg-[var(--bg-subtle)] text-[#64748B] hover:text-[#19232D] dark:hover:text-[#E9E3D8] transition-colors cursor-pointer"
                 aria-label="Close menu"
               >
-                <X className="w-4 h-4" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="py-6 space-y-4">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400 dark:text-slate-500 font-bold block">
-                Navigation
-              </span>
-
+            <div className="py-6 space-y-5 flex-1">
               <div className="space-y-1">{drawerLinks.map(renderLink)}</div>
 
-              <div className="pt-2 space-y-2">
-                <button
-                  type="button"
-                  onClick={() => {
+              <div className="amber-rule" />
+
+              <div className="space-y-2.5">
+                <a
+                  href="/#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
                     onClose();
-                    soundEngine.playClick();
                     onNavigate('/#contact');
                   }}
-                  className="w-full p-3.5 rounded-2xl bg-[#121316] dark:bg-white text-white dark:text-[#121316] font-bold text-sm flex items-center justify-between hover:bg-[#0047FF] dark:hover:bg-[#0047FF] dark:hover:text-white transition-all cursor-pointer shadow-sm active:scale-98"
+                  className="w-full px-4 py-3.5 rounded-full bg-[#2E4AF9] hover:bg-[#223CE0] text-white font-semibold text-sm flex items-center justify-between transition-colors shadow-xs"
                 >
-                  <span>Estimate Project Scope</span>
+                  <span>Start a Project</span>
                   <ArrowRight className="w-4 h-4" />
-                </button>
+                </a>
 
                 {header.showBooking && (
                   <BookingCta
                     url={header.bookingUrl}
                     label={header.bookingLabel}
-                    variant="amber"
+                    variant="secondary"
                     size="lg"
-                    className="w-full"
+                    className="w-full justify-center"
                   />
                 )}
-              </div>
 
-              {onOpenSandbox && (
-                <div className="pt-2">
+                <a
+                  href="/company-profile"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/company-profile');
+                  }}
+                  className="w-full px-4 py-3 rounded-2xl border hairline-border bg-[var(--bg-subtle)] text-[#19232D] dark:text-[#E9E3D8] text-sm font-semibold flex items-center justify-between hover:border-[#2E4AF9]/40 transition-colors"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <FileText className="w-4 h-4 text-[#D99B54]" />
+                    Company Profile (PDF)
+                  </span>
+                  <ArrowRight className="w-4 h-4 text-[#64748B]" />
+                </a>
+
+                {onOpenSandbox && (
                   <button
                     type="button"
                     onClick={() => {
                       onClose();
-                      soundEngine.playModalOpen();
                       onOpenSandbox();
                     }}
-                    className="w-full p-3.5 rounded-2xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/40 text-left flex items-center justify-between cursor-pointer hover:border-blue-300 dark:hover:border-blue-800 transition-all"
+                    className="w-full px-4 py-3 rounded-2xl border hairline-border bg-transparent text-left flex items-center justify-between cursor-pointer hover:border-[#59BFD1]/50 transition-colors"
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
-                        <Zap className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="text-xs font-black text-slate-900 dark:text-white flex items-center gap-1.5">
-                          <span>Client Demo Sandbox</span>
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        </div>
-                        <div className="text-[10px] text-slate-500 dark:text-slate-400">
-                          ERP, Clinic Queue, Qttenzy & AI Studio
-                        </div>
-                      </div>
-                    </div>
-                    <ArrowRight className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                    <span className="inline-flex items-center gap-2 text-sm font-medium text-[#475569] dark:text-[#B8C2CC]">
+                      <PlayCircle className="w-4 h-4 text-[#59BFD1]" />
+                      Try Live Software Demos
+                    </span>
+                    <ArrowRight className="w-4 h-4 text-[#64748B]" />
                   </button>
-                </div>
-              )}
+                )}
+              </div>
             </div>
 
-            <div className="space-y-4 pt-4 border-t border-slate-100 dark:border-[#222222]">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400 dark:text-slate-500 font-bold block">
-                Direct Inquiries
-              </span>
-
-              <div className="grid grid-cols-2 gap-2 text-xs">
+            <div className="space-y-4 pt-4 border-t hairline-border">
+              <div className="grid grid-cols-2 gap-2.5 text-xs">
                 <a
                   href={header.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => soundEngine.playClick()}
-                  className="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/40 text-emerald-800 dark:text-emerald-300 hover:border-emerald-300 flex items-center gap-2 font-bold transition-all"
+                  className="p-3 rounded-2xl border hairline-border bg-[var(--bg-subtle)] text-[#19232D] dark:text-[#E9E3D8] flex items-center gap-2 font-medium hover:border-[#59BFD1]/50 transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                  <div className="truncate">
-                    <span className="block text-[9px] uppercase font-mono text-emerald-600 dark:text-emerald-400">
-                      WhatsApp
-                    </span>
-                    <span>{header.whatsappLabel}</span>
+                  <MessageCircle className="w-4 h-4 text-[#59BFD1] shrink-0" />
+                  <div className="min-w-0">
+                    <span className="block text-[11px] text-[#64748B] dark:text-[#8392A5]">WhatsApp</span>
+                    <span className="truncate block">{header.whatsappLabel}</span>
                   </div>
                 </a>
 
                 <a
                   href={header.emailUrl}
-                  onClick={() => soundEngine.playClick()}
-                  className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1a1a1a] border border-slate-200 dark:border-[#282828] text-slate-700 dark:text-slate-200 hover:border-slate-300 flex items-center gap-2 font-bold transition-all"
+                  className="p-3 rounded-2xl border hairline-border bg-[var(--bg-subtle)] text-[#19232D] dark:text-[#E9E3D8] flex items-center gap-2 font-medium hover:border-[#2E4AF9]/40 transition-colors"
                 >
-                  <Mail className="w-4 h-4 text-blue-500 shrink-0" />
-                  <div className="truncate">
-                    <span className="block text-[9px] uppercase font-mono text-slate-400">Email</span>
+                  <Mail className="w-4 h-4 text-[#2E4AF9] dark:text-[#59BFD1] shrink-0" />
+                  <div className="min-w-0">
+                    <span className="block text-[11px] text-[#64748B] dark:text-[#8392A5]">Email</span>
                     <span className="truncate block">{header.emailLabel}</span>
                   </div>
                 </a>
               </div>
 
-              <div className="flex items-center gap-2 text-xs">
-                <a
-                  href={header.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 py-2 px-3 rounded-xl bg-slate-50 dark:bg-[#1a1a1a] border border-slate-200/80 dark:border-[#262626] text-slate-700 dark:text-slate-300 font-semibold flex items-center justify-center gap-1.5 hover:text-slate-950 dark:hover:text-white"
-                >
-                  <Github className="w-3.5 h-3.5" />
-                  <span>GitHub</span>
-                </a>
-                <a
-                  href={header.founderUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 py-2 px-3 rounded-xl bg-slate-50 dark:bg-[#1a1a1a] border border-slate-200/80 dark:border-[#262626] text-slate-700 dark:text-slate-300 font-semibold flex items-center justify-center gap-1.5 hover:text-slate-950 dark:hover:text-white"
-                >
-                  <Globe className="w-3.5 h-3.5" />
-                  <span>Founder</span>
-                </a>
-              </div>
-
-              <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#181818] border border-slate-200/80 dark:border-[#262626] flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <ThemeToggle />
-                  <span className="text-xs text-slate-600 dark:text-slate-400 font-medium">Appearance</span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={onToggleSound}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${
-                    !isMuted
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-slate-200 dark:bg-[#252525] text-slate-600 dark:text-slate-400'
-                  }`}
-                >
-                  {!isMuted ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-                  <span>{!isMuted ? 'Audio On' : 'Muted'}</span>
-                </button>
+              <div className="flex items-center justify-between pt-1">
+                <span className="text-xs font-medium text-[#64748B] dark:text-[#8392A5]">Theme</span>
+                <ThemeToggle />
               </div>
             </div>
           </motion.aside>

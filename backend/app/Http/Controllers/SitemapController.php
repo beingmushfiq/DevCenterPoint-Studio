@@ -10,6 +10,7 @@ use App\Models\Post;
 use App\Models\Project;
 use App\Models\SiteSetting;
 use App\Models\SolutionProduct;
+use App\Models\TeamMember;
 use App\Models\Testimonial;
 use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
@@ -28,10 +29,8 @@ class SitemapController extends Controller
     {
         $settings = SiteSetting::pluck('value', 'key');
 
-        $siteUrl = rtrim(
-            ($settings['seo_canonical_url'] ?? null) ?: (config('app.url') ?: url('/')),
-            '/'
-        );
+        $configuredUrl = trim((string) ($settings['seo_canonical_url'] ?? ''));
+        $siteUrl = rtrim($configuredUrl !== '' ? $configuredUrl : 'https://devcenterpoint.com', '/');
 
         $ogImage = ($settings['seo_og_image'] ?? null) ?: '/og-image.png';
         if (! preg_match('#^https?://#', $ogImage)) {
@@ -44,11 +43,17 @@ class SitemapController extends Controller
             $this->lastModified(),
             'weekly',
             '1.0',
-            [[$ogImage, ($settings['seo_meta_title'] ?? null) ?: 'DevCenterPoint — Digital Products, Software & Intelligent Systems']]
+            [[$ogImage, ($settings['seo_meta_title'] ?? null) ?: 'DevCenterPoint — Business Automation, Custom Software & Intelligent Systems']]
         );
 
         $urls[] = $this->entry($siteUrl.'/services', $this->lastModified([Capability::class]), 'weekly', '0.9');
         $urls[] = $this->entry($siteUrl.'/work', $this->lastModified([Project::class]), 'weekly', '0.9');
+        $urls[] = $this->entry(
+            $siteUrl.'/company-profile',
+            $this->lastModified([Capability::class, Project::class, TeamMember::class, SiteSetting::class]),
+            'monthly',
+            '0.8'
+        );
         $urls[] = $this->entry($siteUrl.'/blog', $this->lastModified([Post::class]), 'daily', '0.8');
 
         foreach (Capability::where('is_active', true)->orderBy('display_order')->get() as $capability) {
@@ -61,11 +66,13 @@ class SitemapController extends Controller
         }
 
         foreach (Project::where('is_published', true)->orderBy('display_order')->get() as $project) {
+            $projectImage = $project->hero_image_url ?: $project->thumbnail_url;
             $urls[] = $this->entry(
                 $siteUrl.'/work/'.$project->slug,
                 $this->stamp($project->updated_at),
                 'monthly',
-                '0.7'
+                '0.7',
+                $projectImage ? [[$this->absolute($projectImage, $siteUrl), $project->title]] : []
             );
         }
 
@@ -101,7 +108,8 @@ class SitemapController extends Controller
         $xml .= "</urlset>\n";
 
         return response($xml, 200)
-            ->header('Content-Type', 'application/xml; charset=UTF-8');
+            ->header('Content-Type', 'application/xml; charset=UTF-8')
+            ->header('Cache-Control', 'public, max-age=3600');
     }
 
     /**

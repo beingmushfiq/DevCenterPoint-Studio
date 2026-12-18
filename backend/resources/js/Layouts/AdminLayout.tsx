@@ -20,6 +20,7 @@ import {
   CreditCard,
   Palette,
   Newspaper,
+  Activity,
 } from 'lucide-react';
 
 interface Props {
@@ -47,6 +48,7 @@ export default function AdminLayout({ title, children }: Props) {
     { name: 'FAQs', href: '/admin/faqs', icon: HelpCircle },
     { name: 'Page Blocks', href: '/admin/sections', icon: Layers },
     { name: 'Appearance', href: '/admin/appearance', icon: Palette },
+    { name: 'Tracking & Analytics', href: '/admin/tracking', icon: Activity },
     { name: 'Site Settings', href: '/admin/settings', icon: Settings },
   ];
 

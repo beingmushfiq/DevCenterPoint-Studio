@@ -6,7 +6,6 @@ import {
   Save, 
   Globe, 
   Share2, 
-  Code, 
   Phone, 
   Mail, 
   Bell, 
@@ -34,7 +33,7 @@ interface Props {
   settings: SiteSetting[];
 }
 
-type SettingsTab = 'brand' | 'hero' | 'seo' | 'banner' | 'social' | 'scripts';
+type SettingsTab = 'brand' | 'hero' | 'seo' | 'banner' | 'social';
 
 export default function SettingsIndex({ settings }: Props) {
   const initialData: Record<string, string> = {
@@ -89,8 +88,6 @@ export default function SettingsIndex({ settings }: Props) {
     social_youtube: 'https://youtube.com/@DevCenterPoint',
     social_instagram: 'https://www.instagram.com/devcenterpoint/',
     social_facebook: 'https://facebook.com/DevCenterPoint',
-    custom_head_scripts: '',
-    custom_body_scripts: '',
   };
 
   settings.forEach((s) => {
@@ -155,7 +152,6 @@ export default function SettingsIndex({ settings }: Props) {
     { id: 'seo', label: 'SEO & AI (AEO)', icon: Globe },
     { id: 'banner', label: 'Announcement Bar', icon: Bell },
     { id: 'social', label: 'Social & Links', icon: Share2 },
-    { id: 'scripts', label: 'Analytics & Scripts', icon: Code },
   ];
 
   return (
@@ -1044,41 +1040,6 @@ export default function SettingsIndex({ settings }: Props) {
                     onChange={(e) => handleChange('social_facebook', e.target.value)}
                     placeholder="https://facebook.com/DevCenterPoint"
                     className="w-full p-2.5 bg-black/40 border border-white/10 rounded-xl text-white focus:outline-none focus:border-blue-500"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Tab Content: Analytics & Scripts */}
-        {activeTab === 'scripts' && (
-          <div className="space-y-6">
-            <div className="bg-[#0c1017] border border-white/10 rounded-2xl p-6 space-y-4">
-              <h2 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2 border-b border-white/10 pb-3">
-                <Code className="w-4 h-4 text-pink-400" /> Custom Scripts & Tag Management
-              </h2>
-
-              <div className="space-y-4 text-xs">
-                <div>
-                  <label className="text-slate-400 font-semibold block mb-1">Custom &lt;head&gt; Scripts (e.g. GTM / GA4 / Plausible)</label>
-                  <textarea
-                    rows={4}
-                    placeholder="<!-- Google Tag Manager or Meta Pixel -->"
-                    value={formData['custom_head_scripts']}
-                    onChange={(e) => handleChange('custom_head_scripts', e.target.value)}
-                    className="w-full p-2.5 bg-black/40 border border-white/10 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-blue-500"
-                  />
-                </div>
-
-                <div>
-                  <label className="text-slate-400 font-semibold block mb-1">Custom Body End Scripts</label>
-                  <textarea
-                    rows={4}
-                    placeholder="<!-- Chat widget or conversion tracking snippet -->"
-                    value={formData['custom_body_scripts']}
-                    onChange={(e) => handleChange('custom_body_scripts', e.target.value)}
-                    className="w-full p-2.5 bg-black/40 border border-white/10 rounded-xl text-white font-mono text-xs focus:outline-none focus:border-blue-500"
                   />
                 </div>
               </div>

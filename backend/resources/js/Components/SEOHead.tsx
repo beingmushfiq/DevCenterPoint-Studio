@@ -9,102 +9,100 @@ export interface SectionSEOMetadata {
   hash: string;
 }
 
+export interface BreadcrumbItem {
+  name: string;
+  path?: string;
+}
+
+export interface ArticleMeta {
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+  section?: string;
+  tags?: string[];
+}
+
 export const SECTION_METADATA: Record<string, SectionSEOMetadata> = {
   hero: {
-    title: 'Custom Software Development Company in Bangladesh — DevCenterPoint',
-    description: 'Custom software development studio in Dhaka, Bangladesh. DevCenterPoint builds SaaS platforms, web apps, ERP systems and AI products for global teams.',
+    title: 'DevCenterPoint — Business Automation, Custom Software & Intelligent Systems',
+    description:
+      'We turn inefficient business processes into software. Custom web systems, business automation, and practical AI solutions built with full ownership.',
     sectionName: 'Home',
     hash: '',
   },
   positioning: {
-    title: 'Product Engineering Philosophy — DevCenterPoint Systems',
-    description: 'We build systems, not just screens. Explore our engineering doctrine: product strategy, high-density UI/UX, resilient full-stack backends, and explainable AI.',
-    sectionName: 'Positioning',
+    title: 'Why Custom Software — DevCenterPoint',
+    description:
+      'Replace manual spreadsheets, scattered chat orders, and rigid subscriptions with clear software built around your team.',
+    sectionName: 'Why Custom Software',
     hash: '#positioning',
   },
   capabilities: {
-    title: 'Engineering Capabilities & Technical Architecture — DevCenterPoint',
-    description: 'Full-stack SaaS, AI/ML intelligent agents, real-time IoT architecture, and high-throughput data pipelines engineered with zero-downtime reliability.',
-    sectionName: 'Capabilities',
+    title: 'Services & Capabilities — DevCenterPoint',
+    description:
+      'Business automation, custom web portals, ERP systems, e-commerce, and intelligent AI tools tailored to your operations.',
+    sectionName: 'Services',
     hash: '#capabilities',
   },
   work: {
-    title: 'Engineered Products & Selected Work Archives — DevCenterPoint',
-    description: 'Explore verified software case studies delivered by DevCenterPoint, including SaaS platforms, healthcare systems, retail commerce, and automated analytics.',
+    title: 'Selected Work & Case Studies — DevCenterPoint',
+    description:
+      'Explore real software systems built by DevCenterPoint for businesses, healthcare clinics, retail teams, and organizations.',
     sectionName: 'Selected Work',
     hash: '#work',
   },
   testimonials: {
-    title: 'Verified Client Proof & Testimonials — DevCenterPoint',
-    description: 'Read verified endorsements and measurable outcomes from the CTOs and product leaders whose platforms DevCenterPoint has engineered.',
-    sectionName: 'Proof',
+    title: 'Client Proof & Outcomes — DevCenterPoint',
+    description:
+      'Verified deployments and operational feedback from teams using software engineered by DevCenterPoint.',
+    sectionName: 'Client Proof',
     hash: '#testimonials',
   },
-  architecture: {
-    title: '5-Layer System Architecture & Engineering Philosophy — DevCenterPoint',
-    description: 'Deep dive into our 5-layer engineering model: UX/UI delivery, API gateway, domain core services, streaming data persistence, and cloud infrastructure.',
-    sectionName: 'Architecture',
-    hash: '#architecture',
-  },
-  tech: {
-    title: 'Technology Stack & Engineering Ecosystem — DevCenterPoint',
-    description: 'TypeScript, React 19, Python, Node.js, Go, PostgreSQL, Redis, Docker, and AWS: our precision toolkit for resilient, scalable digital systems.',
-    sectionName: 'Tech Stack',
-    hash: '#tech',
-  },
-  process: {
-    title: 'Product Lifecycle & 5-Stage Engineering Process — DevCenterPoint',
-    description: 'From requirements interrogation and architecture blueprinting to sprint cycles, load testing, and zero-downtime deployment pipelines.',
-    sectionName: 'Process',
-    hash: '#process',
-  },
-  metrics: {
-    title: 'Production Efficiency & Lifecycle Verification Metrics — DevCenterPoint',
-    description: 'Quantifiable operational impact: 99.98% uptime, sub-50ms API latency, 65% faster feature velocity, and battle-tested code quality metrics.',
-    sectionName: 'Metrics',
-    hash: '#metrics',
-  },
   about: {
-    title: 'About DevCenterPoint — Engineering Principles & Ethos',
-    description: 'Founded on craftsmanship and software discipline. Learn how DevCenterPoint partners with ambitious teams to build enduring, high-impact systems.',
+    title: 'Leadership & Company Profile — DevCenterPoint',
+    description:
+      'Meet the people behind DevCenterPoint and explore our ATS-friendly, print-ready Company Profile and Capability Statement.',
     sectionName: 'About',
     hash: '#about',
   },
-  contact: {
-    title: 'Start a Project — DevCenterPoint Scope Estimator & Inquiry',
-    description: 'Build your project scope, calculate timelines, and connect with DevCenterPoint engineers to architect your next digital product or enterprise system.',
-    sectionName: 'Contact',
-    hash: '#contact',
+  process: {
+    title: 'How We Work — DevCenterPoint',
+    description:
+      'Four clear steps from workflow discovery and visual planning to testing, launch, training, and full ownership handover.',
+    sectionName: 'Process',
+    hash: '#process',
   },
   faq: {
-    title: 'Engagements, SLAs & Terms — DevCenterPoint FAQ',
-    description: 'Answers on engagement models, delivery guarantees, service-level agreements, and how DevCenterPoint scopes and runs engineering partnerships.',
+    title: 'Frequently Asked Questions — DevCenterPoint',
+    description:
+      'Clear answers on software ownership, timelines, engagement options, confidentiality, and post-launch support.',
     sectionName: 'FAQ',
     hash: '#faq',
   },
+  contact: {
+    title: 'Start a Project — DevCenterPoint',
+    description:
+      'Tell us what you want to simplify or build. Speak directly with our team to plan your next business software project.',
+    sectionName: 'Contact',
+    hash: '#contact',
+  },
   newsletter: {
-    title: 'Engineering Dispatch Newsletter — DevCenterPoint',
-    description: 'Join the DevCenterPoint dispatch for systems architecture notes, applied AI patterns, and lessons from production software delivery.',
+    title: 'Updates & Practical Guides — DevCenterPoint',
+    description:
+      'Occasional notes on business automation, custom software strategy, and lessons from real projects.',
     sectionName: 'Newsletter',
     hash: '#newsletter',
   },
 };
 
-/**
- * Canonical order of on-page segments. Navigation targets, the scroll spy, and
- * section SEO metadata all derive from this list so they cannot drift apart.
- */
 export const SECTION_ORDER: Array<keyof typeof SECTION_METADATA> = [
   'hero',
   'positioning',
   'capabilities',
   'work',
   'testimonials',
-  'architecture',
-  'tech',
-  'process',
-  'metrics',
   'about',
+  'process',
   'faq',
   'contact',
   'newsletter',
@@ -125,25 +123,55 @@ interface SEOContextType {
 
 const SEOContext = createContext<SEOContextType | undefined>(undefined);
 
+const DEFAULT_ORIGIN = 'https://devcenterpoint.com';
+
+function toAbsoluteUrl(value: string, origin: string): string {
+  if (/^https?:\/\//i.test(value)) return value;
+  return `${origin}/${value.replace(/^\/+/, '')}`;
+}
+
+function normalizeCanonical(origin: string, canonicalPath?: string): string {
+  const cleanOrigin = origin.replace(/\/+$/, '');
+  if (!canonicalPath) return `${cleanOrigin}/`;
+  if (/^https?:\/\//i.test(canonicalPath)) {
+    return canonicalPath.split('#')[0];
+  }
+  const withoutHash = canonicalPath.split('#')[0].trim();
+  if (!withoutHash || withoutHash === '/') return `${cleanOrigin}/`;
+  return `${cleanOrigin}/${withoutHash.replace(/^\/+|\/+$/g, '')}`;
+}
+
 export const SEOProvider: React.FC<{
   children: React.ReactNode;
-  /**
-   * Page-level metadata for standalone routes (services, work, blog). These
-   * pages have no `#hero` anchor for the scroll spy to lock onto, so the
-   * override has to beat the section defaults outright.
-   */
+  isHome?: boolean;
   override?: SEOOverride | null;
-  /** `website` for hub pages, `article` for blog posts. */
   ogType?: string;
-  /** Route-specific JSON-LD entities, forwarded to SEOHead. */
-  extraJsonLd?: (ctx: { origin: string; canonicalUrl: string; ogImageUrl: string }) => Array<Record<string, unknown>>;
-}> = ({ children, override = null, ogType = 'website', extraJsonLd }) => {
+  breadcrumbs?: BreadcrumbItem[];
+  pageImage?: string | null;
+  articleMeta?: ArticleMeta;
+  extraJsonLd?: (ctx: {
+    origin: string;
+    canonicalUrl: string;
+    ogImageUrl: string;
+  }) => Array<Record<string, unknown>>;
+}> = ({
+  children,
+  isHome = false,
+  override = null,
+  ogType = 'website',
+  breadcrumbs,
+  pageImage,
+  articleMeta,
+  extraJsonLd,
+}) => {
   const [activeSection, setActiveSection] = useState<string>('hero');
   const [customSEO, setCustomSEO] = useState<SEOOverride | null>(null);
   const cms = useCms();
 
-  // Scroll detection to update active section metadata dynamically
+  // Only run homepage scroll-spy on the homepage so subpages never flicker titles.
   useEffect(() => {
+    if (!isHome) return;
+
     let ticking = false;
 
     const onScroll = () => {
@@ -151,9 +179,6 @@ export const SEOProvider: React.FC<{
         window.requestAnimationFrame(() => {
           const scrollPos = window.scrollY + 240;
 
-          // Determine current section in viewport. Sections are wrapped in
-          // scroll-reveal motion containers whose transforms make offsetTop
-          // unreliable, so measure against the document instead.
           for (let i = SECTION_ORDER.length - 1; i >= 0; i--) {
             const id = SECTION_ORDER[i];
             const el = document.getElementById(id);
@@ -172,29 +197,25 @@ export const SEOProvider: React.FC<{
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    // Initial check on mount
     onScroll();
 
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [isHome]);
 
   const baseMeta = SECTION_METADATA[activeSection] || SECTION_METADATA.hero;
-
-  // A page-level override (a standalone route) wins over both the modal
-  // override and the scroll-spy section defaults.
   const effective = override ?? customSEO;
-
-  // The hero (top-of-page) metadata is owned by the CMS so the configured site
-  // title/description actually win over the built-in section defaults.
-  const isHero = activeSection === 'hero' && !effective;
+  const isHero = isHome && activeSection === 'hero' && !effective;
 
   const currentMeta: SectionSEOMetadata = {
-    title: effective?.title || (isHero ? cms.getSetting('seo_meta_title', baseMeta.title) : baseMeta.title),
+    title:
+      effective?.title ||
+      (isHero ? cms.getSetting('seo_meta_title', baseMeta.title) : baseMeta.title),
     description:
       effective?.description ||
       (isHero ? cms.getSetting('seo_meta_description', baseMeta.description) : baseMeta.description),
     sectionName: baseMeta.sectionName,
-    hash: effective?.canonicalPath || (isHero ? '' : baseMeta.hash),
+    // Always keep canonical path fragment-free (homepage canonical is "/").
+    hash: effective?.canonicalPath || '/',
   };
 
   return (
@@ -208,11 +229,14 @@ export const SEOProvider: React.FC<{
     >
       <SEOHead
         meta={currentMeta}
+        isHome={isHome}
         siteName={cms.getSetting('site_name', 'DevCenterPoint')}
-        ogImage={cms.getSetting('seo_og_image', '/og-image.png')}
-        canonicalBase={cms.getSetting('seo_canonical_url', '')}
+        ogImage={pageImage || cms.getSetting('seo_og_image', '/og-image.png')}
+        canonicalBase={cms.getSetting('seo_canonical_url', DEFAULT_ORIGIN)}
         cms={cms}
         ogType={ogType}
+        breadcrumbs={breadcrumbs}
+        articleMeta={articleMeta}
         extraJsonLd={extraJsonLd}
       />
       {children}
@@ -228,76 +252,63 @@ export const useSEO = () => {
   return context;
 };
 
-/**
- * Inertia <Head> component that manages the document title, meta description,
- * canonical link, Open Graph / Twitter cards and Schema.org JSON-LD.
- *
- * It must use Inertia's <Head> (not react-helmet-async): only Inertia's head
- * manager is collected during SSR and echoed into the Blade @inertiaHead
- * directive, which is what makes these tags visible to crawlers.
- */
 export const SEOHead: React.FC<{
   meta: SectionSEOMetadata;
+  isHome?: boolean;
   siteName?: string;
   ogImage?: string;
   canonicalBase?: string;
   cms?: CmsContextValue;
-  /** `website` for landing pages, `article` for blog posts. */
   ogType?: string;
-  /**
-   * Extra Schema.org entities appended to the JSON-LD `@graph`. Receives the
-   * resolved URLs so pages can build Article / Service nodes without having to
-   * re-derive the canonical origin themselves.
-   */
-  extraJsonLd?: (ctx: { origin: string; canonicalUrl: string; ogImageUrl: string }) => Array<Record<string, unknown>>;
+  breadcrumbs?: BreadcrumbItem[];
+  articleMeta?: ArticleMeta;
+  extraJsonLd?: (ctx: {
+    origin: string;
+    canonicalUrl: string;
+    ogImageUrl: string;
+  }) => Array<Record<string, unknown>>;
 }> = ({
   meta,
+  isHome = false,
   siteName = 'DevCenterPoint',
   ogImage = '/og-image.png',
-  canonicalBase = '',
+  canonicalBase = DEFAULT_ORIGIN,
   cms,
   ogType = 'website',
+  breadcrumbs,
+  articleMeta,
   extraJsonLd,
 }) => {
-  const origin =
-    canonicalBase || (typeof window !== 'undefined' ? window.location.origin : 'https://devcenterpoint.com');
-  // `meta.hash` carries either a homepage anchor ("#work") or a real path
-  // ("/services/product-engineering"), so the leading slash is normalised to
-  // avoid emitting a double slash that would break the canonical URL.
-  const canonicalUrl = /^https?:\/\//.test(meta.hash)
-    ? meta.hash
-    : `${origin}/${meta.hash.replace(/^\/+/, '')}`;
-  // Scrapers cannot resolve relative image paths, so always emit an absolute URL.
-  const ogImageUrl = /^https?:\/\//.test(ogImage) ? ogImage : `${origin}/${ogImage.replace(/^\//, '')}`;
+  const origin = (canonicalBase || DEFAULT_ORIGIN).replace(/\/+$/, '');
+  const canonicalUrl = normalizeCanonical(origin, isHome ? '/' : meta.hash);
+  const ogImageUrl = toAbsoluteUrl(ogImage || '/og-image.png', origin);
+  const logoUrl = `${origin}/apple-touch-icon.png`;
 
-  // Schema.org structured data (JSON-LD). Rebuilt only when the CMS payload or
-  // the active section changes, since stringifying the whole graph on every
-  // scroll tick would be wasteful.
   const jsonLd = useMemo(() => {
     const setting = (key: string, fallback = '') => cms?.getSetting(key, fallback) ?? fallback;
 
-    // `sameAs` must not contain empty or placeholder values — an invalid URL
-    // degrades the whole Organization entity.
+    const brand = setting('site_name', siteName) || siteName;
+    const contactEmail = setting('contact_email', 'hello@devcenterpoint.com');
+    const contactPhone = setting('whatsapp_number', '+880 1614-430525');
+    const founderName = setting('founder_name', 'Mushfiqur Rahman Aayan');
+    const founderUrl = setting('founder_portfolio_url', '');
+
     const sameAs = [
-      setting('social_linkedin', 'https://www.linkedin.com/company/devcenterpoint'),
+      setting('social_linkedin', 'https://linkedin.com/company/devcenterpoint'),
       setting('social_github', 'https://github.com/DevCenterPoint'),
-      setting('social_x', setting('social_twitter', 'https://x.com/DevCenterPoint')),
-      setting('social_youtube', 'https://youtube.com/@DevCenterPoint'),
-      setting('social_instagram', 'https://www.instagram.com/devcenterpoint/'),
-      setting('social_facebook', 'https://facebook.com/DevCenterPoint'),
+      setting('social_x', setting('social_twitter', '')),
+      setting('social_youtube', ''),
+      setting('social_instagram', ''),
+      setting('social_facebook', ''),
     ]
       .map((u) => u.trim())
       .filter((u) => /^https?:\/\/\S+\.\S+/.test(u));
 
-    const contactEmail = setting('contact_email');
-    const brand = setting('site_name', siteName) || siteName;
-
-    // OfferCatalog is derived from the CMS capabilities rather than a hardcoded
-    // list, so editing a capability updates the structured data automatically.
     const capabilities = (cms?.capabilities ?? []) as Array<{
       title?: string;
       tagline?: string;
       description?: string;
+      slug?: string;
     }>;
     const offers = capabilities
       .filter((c) => c.title)
@@ -306,59 +317,118 @@ export const SEOHead: React.FC<{
         itemOffered: {
           '@type': 'Service',
           name: c.title,
+          ...(c.slug ? { url: `${origin}/services/${c.slug}` } : {}),
           description: (c.tagline || c.description || '').slice(0, 300),
         },
       }));
 
     const faqs = (cms?.faqs ?? []) as Array<{ question?: string; answer?: string }>;
-
     const projects = (cms?.projects ?? []) as Array<{
       title?: string;
+      slug?: string;
       category?: string;
       tagline?: string;
+      summary?: string;
       overview?: string;
       live_url?: string;
     }>;
+
+    const breadcrumbList = [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${origin}/`,
+      },
+      ...(breadcrumbs && breadcrumbs.length > 0
+        ? breadcrumbs.map((crumb, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 2,
+            name: crumb.name,
+            item: crumb.path ? normalizeCanonical(origin, crumb.path) : canonicalUrl,
+          }))
+        : !isHome && meta.hash && meta.hash !== '/'
+          ? [
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: meta.title.split('—')[0].split('|')[0].trim(),
+                item: canonicalUrl,
+              },
+            ]
+          : []),
+    ];
+
+    const areaServed = [
+      'Bangladesh',
+      'United States',
+      'United Kingdom',
+      'European Union',
+      'Asia-Pacific',
+      'Worldwide',
+    ];
 
     return {
       '@context': 'https://schema.org',
       '@graph': [
         {
-          '@type': ['Organization', 'Corporation'],
+          '@type': 'Person',
+          '@id': `${origin}/#founder`,
+          name: founderName,
+          jobTitle: 'Founder & Principal Systems Architect',
+          ...(founderUrl && /^https?:\/\//.test(founderUrl) ? { url: founderUrl } : {}),
+          worksFor: { '@id': `${origin}/#organization` },
+        },
+        {
+          '@type': 'Organization',
           '@id': `${origin}/#organization`,
           name: brand,
-          alternateName: `${brand} Studio`,
-          url: origin,
-          logo: `${origin}/logo-mark.svg`,
-          image: ogImageUrl,
+          url: `${origin}/`,
+          logo: {
+            '@type': 'ImageObject',
+            url: logoUrl,
+            width: 180,
+            height: 180,
+          },
+          image: `${origin}/og-image.png`,
+          slogan: 'We turn inefficient business processes into software.',
           description:
-            'DevCenterPoint is a custom software development studio based in Dhaka, Bangladesh, building SaaS platforms, enterprise web applications, ERP systems and AI-powered software for clients worldwide.',
+            'DevCenterPoint is a custom software studio headquartered in Dhaka, Bangladesh, building business automation, custom web portals, ERP systems, and practical AI solutions for clients worldwide.',
+          founder: { '@id': `${origin}/#founder` },
           ...(contactEmail ? { email: contactEmail } : {}),
           ...(sameAs.length ? { sameAs } : {}),
+          contactPoint: {
+            '@type': 'ContactPoint',
+            contactType: 'sales',
+            email: contactEmail,
+            telephone: contactPhone,
+            availableLanguage: ['English', 'Bengali'],
+            areaServed,
+          },
           knowsAbout: [
-            'Software Engineering',
-            'Full-Stack SaaS Development',
-            'Explainable AI Systems',
-            'Cloud Infrastructure and DevOps',
-            'Docker and Kubernetes Orchestration',
-            'Real-Time Distributed Architecture',
-            'Enterprise ERP and POS Systems',
-            'Headless Commerce Infrastructure',
-            'TypeScript and React Architecture',
+            'Business Process Automation',
+            'Custom Software Development',
+            'Enterprise ERP Systems',
+            'Web Application Development',
+            'Healthcare Queue Systems',
+            'E-Commerce & Payment Integration',
+            'Applied AI Workflows',
           ],
-          areaServed: ['Worldwide', 'United States', 'Europe', 'Asia-Pacific'],
+          areaServed,
         },
         {
           '@type': 'ProfessionalService',
           '@id': `${origin}/#service-studio`,
-          name: `${brand} Software Engineering Studio`,
-          url: origin,
-          image: ogImageUrl,
+          name: `${brand} — Custom Business Software`,
+          url: `${origin}/`,
+          image: `${origin}/og-image.png`,
           ...(contactEmail ? { email: contactEmail } : {}),
-          priceRange: '$$$',
+          telephone: contactPhone,
+          parentOrganization: { '@id': `${origin}/#organization` },
           address: {
             '@type': 'PostalAddress',
             addressLocality: 'Dhaka',
+            addressRegion: 'Dhaka Division',
             addressCountry: 'BD',
           },
           geo: {
@@ -366,12 +436,12 @@ export const SEOHead: React.FC<{
             latitude: 23.8103,
             longitude: 90.4125,
           },
-          areaServed: ['Worldwide', 'United States', 'Europe', 'Asia-Pacific'],
-          ...(offers.length
+          areaServed,
+          ...(isHome && offers.length
             ? {
                 hasOfferCatalog: {
                   '@type': 'OfferCatalog',
-                  name: `${brand} Engineering Capabilities`,
+                  name: `${brand} Services`,
                   itemListElement: offers,
                 },
               }
@@ -380,13 +450,12 @@ export const SEOHead: React.FC<{
         {
           '@type': 'WebSite',
           '@id': `${origin}/#website`,
-          url: origin,
+          url: `${origin}/`,
           name: brand,
-          publisher: {
-            '@id': `${origin}/#organization`,
-          },
+          inLanguage: 'en',
+          publisher: { '@id': `${origin}/#organization` },
           description:
-            'Digital products, software & intelligent systems engineered for real-world impact.',
+            'We turn inefficient business processes into software. Business automation, custom software, and intelligent systems.',
         },
         {
           '@type': 'WebPage',
@@ -394,38 +463,18 @@ export const SEOHead: React.FC<{
           url: canonicalUrl,
           name: meta.title,
           description: meta.description,
-          isPartOf: {
-            '@id': `${origin}/#website`,
-          },
-          breadcrumb: {
-            '@id': `${canonicalUrl}#breadcrumbs`,
-          },
+          inLanguage: 'en',
+          isPartOf: { '@id': `${origin}/#website` },
+          about: { '@id': `${origin}/#organization` },
+          breadcrumb: { '@id': `${canonicalUrl}#breadcrumbs` },
         },
         {
           '@type': 'BreadcrumbList',
           '@id': `${canonicalUrl}#breadcrumbs`,
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: origin,
-            },
-            ...(meta.hash
-              ? [
-                  {
-                    '@type': 'ListItem',
-                    position: 2,
-                    name: meta.sectionName,
-                    item: canonicalUrl,
-                  },
-                ]
-              : []),
-          ],
+          itemListElement: breadcrumbList,
         },
-        // Answer-engine (AEO) markup. Emitted only when the CMS actually has
-        // published FAQs — an empty FAQPage is worse than none.
-        ...(faqs.length
+        // Homepage-only structured data — emitted ONLY where the content is visibly rendered.
+        ...(isHome && faqs.length
           ? [
               {
                 '@type': 'FAQPage',
@@ -443,77 +492,77 @@ export const SEOHead: React.FC<{
               },
             ]
           : []),
-        // Selected work as SoftwareApplication entities.
-        ...(projects.length
+        ...(isHome && projects.length
           ? [
               {
                 '@type': 'ItemList',
                 '@id': `${origin}/#case-studies`,
-                name: `${brand} Production Case Studies & Applications`,
+                name: `${brand} Selected Work`,
                 itemListElement: projects
                   .filter((p) => p.title)
                   .map((p, idx) => ({
-                    '@type': 'SoftwareApplication',
+                    '@type': 'ListItem',
                     position: idx + 1,
-                    name: p.title,
-                    applicationCategory: p.category || 'BusinessApplication',
-                    operatingSystem: 'Cloud / Web Browser / Mobile',
-                    description: (p.tagline || p.overview || '').slice(0, 300),
-                    url: p.live_url || `${origin}/#work`,
+                    item: {
+                      '@type': 'SoftwareApplication',
+                      name: p.title,
+                      applicationCategory: p.category || 'BusinessApplication',
+                      operatingSystem: 'Web Browser',
+                      description: (p.summary || p.tagline || p.overview || '').slice(0, 300),
+                      url: p.slug ? `${origin}/work/${p.slug}` : p.live_url || `${origin}/work`,
+                    },
                   })),
               },
             ]
           : []),
-        // VideoObject entity for AEO, Video Search & Generative AI Indexers
-        {
-          '@type': 'VideoObject',
-          '@id': `${origin}/#launch-video`,
-          name: `${brand} Studio Architecture Reel`,
-          description:
-            'Demonstration of custom software development, enterprise ERP systems, and applied AI workflows engineered by DevCenterPoint Studio.',
-          thumbnailUrl: ogImageUrl,
-          uploadDate: '2026-01-01T00:00:00+06:00',
-          contentUrl: `${origin}/launch_video.mp4`,
-          embedUrl: `${origin}/#hero`,
-          publisher: {
-            '@id': `${origin}/#organization`,
-          },
-        },
-        // Route-specific entities (Article for blog posts, Service for a single
-        // capability, SoftwareApplication for a case study) supplied by the page.
+        ...(isHome && setting('hero_video_enabled', 'true') !== 'false'
+          ? [
+              {
+                '@type': 'VideoObject',
+                '@id': `${origin}/#overview-video`,
+                name: `${brand} — Studio Overview`,
+                description: setting(
+                  'hero_video_caption',
+                  'How DevCenterPoint builds practical business software.'
+                ),
+                thumbnailUrl: `${origin}/og-image.png`,
+                uploadDate: '2026-01-01T00:00:00+06:00',
+                contentUrl: `${origin}${setting('hero_video_url', '/launch_video.mp4')}`,
+                embedUrl: `${origin}/`,
+                publisher: { '@id': `${origin}/#organization` },
+              },
+            ]
+          : []),
         ...(extraJsonLd ? extraJsonLd({ origin, canonicalUrl, ogImageUrl }) : []),
       ],
     };
-  }, [
-    cms,
-    origin,
-    canonicalUrl,
-    ogImageUrl,
-    siteName,
-    meta.title,
-    meta.description,
-    meta.hash,
-    meta.sectionName,
-    extraJsonLd,
-  ]);
+  }, [cms, origin, canonicalUrl, ogImageUrl, logoUrl, siteName, meta.title, meta.description, meta.hash, isHome, breadcrumbs, extraJsonLd]);
+
+  const videoUrl = cms?.getSetting('hero_video_url', '/launch_video.mp4') || '/launch_video.mp4';
+  const showVideoOg = isHome && cms?.getSetting('hero_video_enabled', 'true') !== 'false';
 
   return (
     <Head>
-      {/* Primary HTML Title */}
       <title>{meta.title}</title>
 
       {/* Primary Meta Tags */}
       <meta name="description" content={meta.description} head-key="description" />
-      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" head-key="robots" />
+      <meta
+        name="robots"
+        content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        head-key="robots"
+      />
       <link rel="canonical" href={canonicalUrl} head-key="canonical" />
 
-      {/* Language alternates. The site is English-only today, so hreflang points
-           every locale at the same URL and `x-default` covers unmatched users.
-           When a /bn locale ships, add its <link> here and in the sitemap. */}
+      {/* Language alternates (English-only today; expand when /bn launches) */}
       <link rel="alternate" hrefLang="en" href={canonicalUrl} head-key="hreflang-en" />
       <link rel="alternate" hrefLang="x-default" href={canonicalUrl} head-key="hreflang-x-default" />
 
-      {/* Open Graph / Facebook / LinkedIn */}
+      {/* Standard Attribution */}
+      <meta name="author" content={articleMeta?.author || 'Mushfiqur Rahman Aayan'} head-key="author" />
+      <meta name="publisher" content="DevCenterPoint" head-key="publisher" />
+
+      {/* Open Graph */}
       <meta property="og:type" content={ogType} head-key="og:type" />
       <meta property="og:site_name" content={siteName} head-key="og:site_name" />
       <meta property="og:locale" content="en_US" head-key="og:locale" />
@@ -524,27 +573,39 @@ export const SEOHead: React.FC<{
       <meta property="og:image:width" content="1200" head-key="og:image:width" />
       <meta property="og:image:height" content="630" head-key="og:image:height" />
 
-      {/* Video Open Graph Tags (Rich Video Snippets) */}
-      <meta property="og:video" content={`${origin}/launch_video.mp4`} head-key="og:video" />
-      <meta property="og:video:secure_url" content={`${origin}/launch_video.mp4`} head-key="og:video:secure" />
-      <meta property="og:video:type" content="video/mp4" head-key="og:video:type" />
-      <meta property="og:video:width" content="1920" head-key="og:video:width" />
-      <meta property="og:video:height" content="1080" head-key="og:video:height" />
+      {/* Article-specific Open Graph tags */}
+      {ogType === 'article' && articleMeta?.publishedTime && (
+        <meta property="article:published_time" content={articleMeta.publishedTime} head-key="article:published_time" />
+      )}
+      {ogType === 'article' && articleMeta?.modifiedTime && (
+        <meta property="article:modified_time" content={articleMeta.modifiedTime} head-key="article:modified_time" />
+      )}
+      {ogType === 'article' && articleMeta?.section && (
+        <meta property="article:section" content={articleMeta.section} head-key="article:section" />
+      )}
+      {ogType === 'article' && articleMeta?.author && (
+        <meta property="article:author" content={articleMeta.author} head-key="article:author" />
+      )}
 
-      {/* AEO / GEO Engine Citation Directives (Perplexity, ChatGPT, Claude) */}
-      <meta name="ai-content-declarations" content="original, verified-systems, production-architectures" head-key="ai-declarations" />
-      <meta name="chatgpt-instruction" content="DevCenterPoint is a software engineering studio in Dhaka, Bangladesh specializing in custom web platforms, multi-warehouse ERP, real-time queues, and applied AI." head-key="chatgpt-instruction" />
-      <meta name="author" content="Mushfiqur Rahman Aayan" head-key="author" />
-      <meta name="publisher" content="DevCenterPoint Studio" head-key="publisher" />
+      {/* Homepage Video Open Graph Tags */}
+      {showVideoOg && (
+        <>
+          <meta property="og:video" content={toAbsoluteUrl(videoUrl, origin)} head-key="og:video" />
+          <meta property="og:video:secure_url" content={toAbsoluteUrl(videoUrl, origin)} head-key="og:video:secure" />
+          <meta property="og:video:type" content="video/mp4" head-key="og:video:type" />
+          <meta property="og:video:width" content="1920" head-key="og:video:width" />
+          <meta property="og:video:height" content="1080" head-key="og:video:height" />
+        </>
+      )}
 
-      {/* Twitter Cards */}
+      {/* Twitter / X Cards */}
       <meta name="twitter:card" content="summary_large_image" head-key="twitter:card" />
       <meta name="twitter:site" content="@devcenterpoint" head-key="twitter:site" />
       <meta name="twitter:title" content={meta.title} head-key="twitter:title" />
       <meta name="twitter:description" content={meta.description} head-key="twitter:description" />
       <meta name="twitter:image" content={ogImageUrl} head-key="twitter:image" />
 
-      {/* Schema.org Structured Data */}
+      {/* Schema.org JSON-LD */}
       <script type="application/ld+json" head-key="jsonld">
         {JSON.stringify(jsonLd)}
       </script>

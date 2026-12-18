@@ -1,0 +1,41 @@
+{
+  "brand": "DevCenterPoint",
+  "handle": "@devcenterpoint",
+  "tagline": "We turn inefficient business processes into software.",
+  "pillars": [
+    "Business automation",
+    "Custom software",
+    "Intelligent systems"
+  ],
+  "contact": {
+    "name": "Mushfiqur Rahman Aayan",
+    "role": "Founder & Principal Systems Architect",
+    "email": "hello@devcenterpoint.com",
+    "phone": "+880 1614-430525",
+    "website": "https://devcenterpoint.com",
+    "location": "Dhaka, Bangladesh",
+    "linkedin": "https://linkedin.com/company/devcenterpoint",
+    "github": "https://github.com/DevCenterPoint"
+  },
+  "colors": {
+    "obsidian_navy": "#000F26",
+    "supporting_dark_slate": "#19232D",
+    "electric_blue": "#2E4AF9",
+    "system_cyan": "#59BFD1",
+    "warm_amber": "#D99B54",
+    "warm_alabaster_text": "#E9E3D8",
+    "pure_white": "#FFFFFF"
+  },
+  "typography": {
+    "heading": {
+      "font_family": "Plus Jakarta Sans",
+      "font_weight": 700,
+      "fallback": "sans-serif"
+    },
+    "body": {
+      "font_family": "Plus Jakarta Sans",
+      "font_weight": 400,
+      "fallback": "sans-serif"
+    }
+  }
+}

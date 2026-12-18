@@ -6,11 +6,11 @@ import { SEOProvider } from '../../Components/SEOHead';
 import { SiteHeader } from '../../Components/SiteHeader';
 import { Hero } from '../../Components/Hero';
 import { SiteFooter } from '../../Components/SiteFooter';
-import { CustomCursor } from '../../Components/CustomCursor';
 import { BackToTop } from '../../Components/BackToTop';
-import { GlobalLoadingScreen } from '../../Components/GlobalLoadingScreen';
 import { MobileBottomActionBar } from '../../Components/MobileBottomActionBar';
+import { CookieConsentBanner } from '../../Components/CookieConsentBanner';
 import { initSmoothScroll } from '../../lib/lenis';
+import { trackSandboxOpen } from '../../lib/tracking';
 
 // Below-the-fold sections are code-split so the initial homepage payload stays small.
 const Positioning = React.lazy(() =>
@@ -25,29 +25,20 @@ const SelectedWorkSection = React.lazy(() =>
 const TestimonialsSection = React.lazy(() =>
   import('../../Components/TestimonialsSection').then((m) => ({ default: m.TestimonialsSection }))
 );
-const EngineeringPhilosophy = React.lazy(() =>
-  import('../../Components/EngineeringPhilosophy').then((m) => ({ default: m.EngineeringPhilosophy }))
-);
-const TechEcosystem = React.lazy(() =>
-  import('../../Components/TechEcosystem').then((m) => ({ default: m.TechEcosystem }))
+const AboutPrinciples = React.lazy(() =>
+  import('../../Components/AboutPrinciples').then((m) => ({ default: m.AboutPrinciples }))
 );
 const ProcessSection = React.lazy(() =>
   import('../../Components/ProcessSection').then((m) => ({ default: m.ProcessSection }))
 );
-const EfficiencyMetricsSection = React.lazy(() =>
-  import('../../Components/EfficiencyMetricsSection').then((m) => ({ default: m.EfficiencyMetricsSection }))
-);
-const AboutPrinciples = React.lazy(() =>
-  import('../../Components/AboutPrinciples').then((m) => ({ default: m.AboutPrinciples }))
-);
 const FAQSection = React.lazy(() =>
   import('../../Components/FAQSection').then((m) => ({ default: m.FAQSection }))
 );
-const ProjectInquiryBuilder = React.lazy(() =>
-  import('../../Components/ProjectInquiryBuilder').then((m) => ({ default: m.ProjectInquiryBuilder }))
-);
 const PlansPricingSection = React.lazy(() =>
   import('../../Components/PlansPricingSection').then((m) => ({ default: m.PlansPricingSection }))
+);
+const ProjectInquiryBuilder = React.lazy(() =>
+  import('../../Components/ProjectInquiryBuilder').then((m) => ({ default: m.ProjectInquiryBuilder }))
 );
 const NewsletterSignup = React.lazy(() =>
   import('../../Components/NewsletterSignup').then((m) => ({ default: m.NewsletterSignup }))
@@ -67,7 +58,7 @@ function ScrollRevealSection({
   children,
   className = '',
   delay = 0,
-  yOffset = 36,
+  yOffset = 24,
 }: ScrollRevealSectionProps) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -75,9 +66,9 @@ function ScrollRevealSection({
     <motion.div
       initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.05, margin: '0px 0px -50px 0px' }}
+      viewport={{ once: true, amount: 0.05, margin: '0px 0px -40px 0px' }}
       transition={{
-        duration: 0.75,
+        duration: 0.6,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
@@ -88,25 +79,10 @@ function ScrollRevealSection({
   );
 }
 
-/**
- * Hero wrapper. Intentionally a plain div: the hero heading is the LCP element,
- * so it must be painted on the first frame. An `initial={{ opacity: 0 }}`
- * entrance here would keep the whole hero invisible until hydration finishes,
- * which is what pushed the LCP render delay into the multi-second range.
- */
-function HeroReveal({ children }: { children: React.ReactNode }) {
-  return <div className="w-full">{children}</div>;
-}
-
-/**
- * Scroll-reveal wrapper for code-split sections. Reserves vertical space while
- * the chunk loads so the page never shifts, and keeps the section anchors in a
- * stable document flow once mounted.
- */
 function DeferredSection({ children, className, delay, yOffset }: ScrollRevealSectionProps) {
   return (
     <ScrollRevealSection className={className} delay={delay} yOffset={yOffset}>
-      <React.Suspense fallback={<div className="w-full min-h-[40vh]" aria-hidden="true" />}>
+      <React.Suspense fallback={<div className="w-full min-h-[28vh]" aria-hidden="true" />}>
         {children}
       </React.Suspense>
     </ScrollRevealSection>
@@ -114,121 +90,82 @@ function DeferredSection({ children, className, delay, yOffset }: ScrollRevealSe
 }
 
 export default function Home(props: CmsData) {
-  const [isSiteLoaded, setIsSiteLoaded] = React.useState(false);
   const [isSandboxOpen, setIsSandboxOpen] = React.useState(false);
 
-  const handleMountComplete = React.useCallback(() => setIsSiteLoaded(true), []);
+  const openSandbox = React.useCallback((source: string) => {
+    trackSandboxOpen(source);
+    setIsSandboxOpen(true);
+  }, []);
 
   React.useEffect(() => {
     initSmoothScroll();
   }, []);
 
+  const hasSandboxApps = Array.isArray(props.sandboxApps) ? props.sandboxApps.length > 0 : true;
+
   return (
     <CmsProvider value={props}>
-      <SEOProvider>
+      <SEOProvider isHome={true}>
         <ThemeProvider>
-          {/* Global Initial Mounting Screen & Skeleton Loader */}
-          <GlobalLoadingScreen onMountComplete={handleMountComplete} />
+          <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-ink)] font-sans antialiased relative selection:bg-[#2E4AF9] selection:text-white">
+            {/* Streamlined Fixed Header */}
+            <SiteHeader onOpenSandbox={hasSandboxApps ? () => openSandbox('site_header') : undefined} />
 
-          <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-ink)] font-sans antialiased relative selection:bg-[#0047FF] selection:text-white">
-            {/* Desktop Subtle Cursor Indicator */}
-            <CustomCursor />
-
-            {/* Primary Fixed Navigation with Sandbox Opener */}
-            <SiteHeader onOpenSandbox={() => setIsSandboxOpen(true)} />
-
-            {/* Main Page Content Flow with Scroll-Reveal Motion Animations */}
+            {/* Main 7-Section Editorial Flow */}
             <main id="main-content">
-              {/* Hero Section with Interactive System Map */}
-              <HeroReveal>
-                <Hero />
-              </HeroReveal>
+              {/* 1. Hero — Clear Value Proposition, Video Overview & 3 Brand Pillars */}
+              <Hero onOpenSandbox={hasSandboxApps ? () => openSandbox('hero') : undefined} />
 
-              {/* Positioning Statement */}
+              {/* 2. Why Custom Software — Plain-English Before & After */}
               <DeferredSection>
                 <Positioning />
               </DeferredSection>
 
-              {/* Interactive Capability Category Index & Code Inspector */}
+              {/* 3. What We Build — Business Outcomes & Services */}
               <DeferredSection>
                 <CapabilitiesSection />
               </DeferredSection>
 
-              {/* Selected Work Archive with Drill-down Case Study Inspector */}
+              {/* 4. Selected Work — Real Systems Delivered */}
               <DeferredSection>
                 <SelectedWorkSection />
               </DeferredSection>
 
-              {/* Verified Enterprise Impact & Executive Testimonials */}
+              {/* 5. Client Trust & Leadership (plus link to ATS/PDF Company Profile) */}
               <DeferredSection>
                 <TestimonialsSection />
-              </DeferredSection>
-
-              {/* Engineering Philosophy: 5-Layer System Architecture Diagram */}
-              <DeferredSection>
-                <EngineeringPhilosophy />
-              </DeferredSection>
-
-              {/* Technology Ecosystem Matrix */}
-              <DeferredSection>
-                <TechEcosystem />
-              </DeferredSection>
-
-              {/* Product Lifecycle & Process */}
-              <DeferredSection>
-                <ProcessSection />
-              </DeferredSection>
-
-              {/* Interactive Data Visualization: Lifecycle Efficiency Metrics */}
-              <DeferredSection>
-                <EfficiencyMetricsSection />
-              </DeferredSection>
-
-              {/* Brand Principles & Editorial Story */}
-              <DeferredSection>
                 <AboutPrinciples />
               </DeferredSection>
 
-              {/* Frequently Asked Questions */}
+              {/* 6. Simple 4-Step Process, Common Questions & Optional Pricing */}
               <DeferredSection>
+                <ProcessSection />
                 <FAQSection />
-              </DeferredSection>
-
-              {/* Dynamically Published Plans & Pricing (Controlled by CMS toggle) */}
-              {props.plans && props.plans.length > 0 && props.siteSettings?.show_pricing_on_site === 'true' && (
-                <DeferredSection>
+                {props.plans && props.plans.length > 0 && props.siteSettings?.show_pricing_on_site === 'true' && (
                   <PlansPricingSection
                     plans={props.plans}
                     isVisible={true}
-                    heading={props.siteSettings?.pricing_section_heading || 'Transparent Engineering Engagements'}
-                    subheading={props.siteSettings?.pricing_section_subheading || 'Predictable milestones, dedicated senior squads, and zero-compromise system architecture.'}
+                    heading={props.siteSettings?.pricing_section_heading || 'Engagement Options'}
+                    subheading={props.siteSettings?.pricing_section_subheading || 'Clear milestones, dedicated team communication, and full ownership of your software.'}
                   />
-                </DeferredSection>
-              )}
-
-              {/* Interactive Project Scope Estimator & Contact Form */}
-              <DeferredSection>
-                <ProjectInquiryBuilder />
+                )}
               </DeferredSection>
 
-              {/* Company Updates & Newsletter Signup */}
+              {/* 7. Start a Conversation & Optional Updates */}
               <DeferredSection>
+                <ProjectInquiryBuilder />
                 <NewsletterSignup />
               </DeferredSection>
             </main>
 
-            {/* Editorial Footer */}
-            <ScrollRevealSection yOffset={24}>
-              <SiteFooter />
-            </ScrollRevealSection>
+            <SiteFooter />
 
-            {/* Floating Back to Top Action Button */}
             <BackToTop />
 
-            {/* Mobile Fixed Sticky Bottom Action Bar */}
-            <MobileBottomActionBar onOpenSandbox={() => setIsSandboxOpen(true)} />
+            <MobileBottomActionBar />
 
-            {/* Live Client Sandbox Modal */}
+            <CookieConsentBanner />
+
             <React.Suspense fallback={null}>
               <ClientDemoSandboxModal
                 isOpen={isSandboxOpen}

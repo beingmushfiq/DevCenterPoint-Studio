@@ -1,245 +1,206 @@
-import React, { useRef } from 'react';
-import { 
-  ArrowUpRight, 
-  MessageCircle, 
-  ShieldCheck, 
-  Sparkles, 
-  Activity, 
-  Cpu, 
+import React from 'react';
+import {
+  ArrowUpRight,
+  Workflow,
+  AppWindow,
+  Sparkles,
+  PlayCircle,
   Calendar,
-  Layers,
-  ChevronDown
+  MessageCircle,
+  FileText,
 } from 'lucide-react';
-import { motion } from 'motion/react';
-import { LiveAppSimulator } from './LiveAppSimulator';
 import { HeroVideoCard } from './HeroVideoCard';
 import { useCms } from '../Context/CmsContext';
+import { trackContactWhatsApp, trackScheduleBooking } from '../lib/tracking';
 import { scrollToTarget } from '../lib/lenis';
 
-export const Hero: React.FC = () => {
-  const cms = useCms();
-  const heroRef = useRef<HTMLElement>(null);
+interface HeroProps {
+  onOpenSandbox?: () => void;
+}
 
-  const badgeText = cms.getSetting('hero_badge_text', 'SOFTWARE STUDIO • WEB SYSTEMS & ERP');
-  const mobileBadgeText = badgeText.includes('•') ? badgeText.split('•')[0].trim() : badgeText;
-  const headlineLine1 = cms.getSetting('hero_headline_line1', 'Custom software & ERP systems');
-  const headlineLine2 = cms.getSetting('hero_headline_line2_gradient', 'engineered for real business operations.');
+const CORE_PILLARS = [
+  {
+    icon: Workflow,
+    title: 'Business Automation',
+    description:
+      'Replace repetitive spreadsheets, manual order tracking, and scattered chat threads with reliable, connected workflows.',
+    accent: 'text-[#2E4AF9] dark:text-[#59BFD1]',
+  },
+  {
+    icon: AppWindow,
+    title: 'Custom Software',
+    description:
+      'Web portals, inventory tools, and management systems shaped around how your team actually works—with full ownership.',
+    accent: 'text-[#59BFD1]',
+  },
+  {
+    icon: Sparkles,
+    title: 'Intelligent Systems',
+    description:
+      'Practical AI assistants, document processing, and clear operational insights designed for everyday business decisions.',
+    accent: 'text-[#D99B54]',
+  },
+];
+
+export const Hero: React.FC<HeroProps> = ({ onOpenSandbox }) => {
+  const cms = useCms();
+
+  const eyebrow = cms.getSetting('hero_badge_text', 'Dhaka, Bangladesh · Serving Global Teams');
+  const headlineLine1 = cms.getSetting('hero_headline_line1', 'We turn inefficient business');
+  const headlineLine2 = cms.getSetting('hero_headline_line2_gradient', 'processes into software.');
   const thesis = cms.getSetting(
     'hero_thesis_statement',
-    'We replace fragile spreadsheets, manual WhatsApp orders, and disconnected paper workflows with robust web systems tailored to your operations. Built with Laravel, React, and PostgreSQL, delivered with 100% full source code ownership.'
+    'We design and build clear, reliable web systems that replace messy spreadsheets and manual handoffs—tailored to your operations and delivered with 100% ownership.'
   );
-  const ctaPrimary = cms.getSetting('hero_cta_primary_text', 'Estimate Project Scope');
-  const ctaSecondary = cms.getSetting('hero_cta_secondary_text', 'Explore Selected Work');
+  const ctaPrimary = cms.getSetting('hero_cta_primary_text', 'Start a Project');
+  const ctaSecondary = cms.getSetting('hero_cta_secondary_text', 'Explore Our Work');
 
-  const tel1Label = cms.getSetting('hero_telemetry_badge1_label', 'Source Code');
-  const tel1Val = cms.getSetting('hero_telemetry_badge1_val', '100% Owned');
-  const tel2Label = cms.getSetting('hero_telemetry_badge2_label', 'Core Stack');
-  const tel2Val = cms.getSetting('hero_telemetry_badge2_val', 'Laravel + React');
-  const tel3Label = cms.getSetting('hero_telemetry_badge3_label', 'Live Demos');
-  const tel3Val = cms.getSetting('hero_telemetry_badge3_val', '7 Verified Apps');
-
-  const whatsappNumber = cms.getSetting('whatsapp_number', '8801988383323').replace(/[^0-9]/g, '');
+  const rawPhone = cms.getSetting('whatsapp_number', '+880 1614-430525');
+  const whatsappNumber = rawPhone.replace(/[^0-9]/g, '');
   const whatsappMessage = encodeURIComponent(
-    cms.getSetting('whatsapp_prefill_message', "Hi DevCenterPoint, I'd like to discuss an engineering project.")
+    cms.getSetting('whatsapp_prefill_message', "Hi DevCenterPoint, I'd like to discuss a software project.")
   );
   const bookingUrl = cms.getSetting('booking_url', 'https://cal.com/devcenterpoint');
-  const bookingLabel = cms.getSetting('booking_cta_label', 'Book a Consultation');
-  const simulatorEnabled = cms.getSetting('simulator_enabled', 'true') !== 'false';
 
   const handleNavClick = (target: string) => {
-    scrollToTarget(target, { offset: -70, duration: 1.0 });
+    scrollToTarget(target, { offset: -80, duration: 0.9 });
   };
 
-  const proofPillars = [
-    {
-      icon: Cpu,
-      title: 'Workflow Discovery',
-      detail: 'We audit your daily manual bottlenecks, spreadsheet drift, and communication lags before writing a single line of code.',
-      badge: 'Step 01'
-    },
-    {
-      icon: Layers,
-      title: 'Relational Architecture',
-      detail: 'Deterministic PostgreSQL schemas, strict transactional locking, and high-velocity Laravel + React APIs.',
-      badge: 'Step 02'
-    },
-    {
-      icon: Activity,
-      title: 'Automated Operations',
-      detail: 'Zero-loss queue workers, automated courier APIs (Steadfast/Paperfly), and native bKash/Nagad payment rails.',
-      badge: 'Step 03'
-    },
-    {
-      icon: ShieldCheck,
-      title: 'Complete Code Ownership',
-      detail: 'You receive the entire Git repository, database migrations, and Docker configs. No proprietary platform lock-in.',
-      badge: 'Step 04'
-    }
-  ];
-
   return (
-    <section 
-      id="hero" 
-      ref={heroRef}
-      className="relative w-full flex flex-col justify-between pt-28 sm:pt-36 pb-12 sm:pb-16 overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-300"
+    <section
+      id="hero"
+      className="relative w-full pt-28 sm:pt-36 pb-16 sm:pb-24 overflow-hidden bg-[var(--bg-canvas)] text-[#19232D] dark:text-[#E9E3D8] transition-colors duration-300"
     >
-      {/* Subtle drafting millimeter grid background overlay */}
-      <div className="absolute inset-0 pointer-events-none z-0 opacity-40 editorial-grid" />
+      {/* Subtle Brand Kit architectural grid + soft radial ambiance */}
+      <div
+        className="absolute inset-0 pointer-events-none z-0 opacity-60 editorial-grid [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_78%)]"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute -top-32 right-0 w-[560px] h-[560px] rounded-full bg-[#2E4AF9]/[0.06] dark:bg-[#2E4AF9]/[0.14] blur-3xl pointer-events-none z-0"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute bottom-0 left-0 w-[420px] h-[420px] rounded-full bg-[#59BFD1]/[0.06] dark:bg-[#59BFD1]/[0.10] blur-3xl pointer-events-none z-0"
+        aria-hidden="true"
+      />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-12 sm:space-y-16">
-        
-        {/* =========================================================================
-            1. TOP EDITORIAL META ROW & HEADLINE + LAUNCH VIDEO (12-COL ASYMMETRIC GRID)
-            ========================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left Column: Headlines, Thesis & Controls (7 Cols) */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-18">
+        {/* Top Asymmetric Split: Message + Brand-Framed Video Card */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
-            {/* Studio Meta Badge */}
-            <div className="inline-flex max-w-full items-center gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-1.5 rounded-full border hairline-border bg-[var(--bg-surface)] shadow-xs">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-panel text-xs font-medium text-[#475569] dark:text-[#B8C2CC]">
               <span className="status-beacon-live shrink-0" />
-              <span className="text-[11px] sm:text-xs font-mono font-medium tracking-wide text-[var(--text-secondary)] whitespace-nowrap">
-                <span className="sm:hidden">{mobileBadgeText}</span>
-                <span className="hidden sm:inline">{badgeText}</span>
-              </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--accent-primary)] font-semibold border hairline-border whitespace-nowrap shrink-0">
-                EST. 2026
-              </span>
+              <span>{eyebrow}</span>
             </div>
 
-            {/* Master Headline */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.12]">
-              {headlineLine1} <br className="hidden sm:inline" />
-              <span className="text-[var(--accent-primary)]">
-                {headlineLine2}
-              </span>
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-[-0.025em] text-[#19232D] dark:text-[#E9E3D8] leading-[1.08] text-balance">
+              {headlineLine1}{' '}
+              <span className="text-[#2E4AF9] dark:text-[#59BFD1]">{headlineLine2}</span>
             </h1>
 
-            {/* Business Grounded Thesis */}
-            <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl">
+            <div className="amber-rule-left w-28" aria-hidden="true" />
+
+            <p className="text-base sm:text-lg text-[#475569] dark:text-[#B8C2CC] leading-relaxed max-w-xl">
               {thesis}
             </p>
 
-            {/* Tactical Action Bar */}
+            {/* Primary & Secondary Actions */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => handleNavClick('#contact')}
-                className="px-6 py-3 rounded-xl bg-[#121316] hover:bg-[#0047FF] dark:bg-white dark:hover:bg-[#0047FF] text-white dark:text-[#121316] dark:hover:text-white text-sm font-semibold flex items-center gap-2 transition-all active:scale-98 shadow-sm cursor-pointer"
+                className="editorial-btn-primary px-6 py-3.5 rounded-full text-sm inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>{ctaPrimary}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
 
-              <button
-                type="button"
-                onClick={() => handleNavClick('#work')}
-                className="px-5 py-3 rounded-xl border hairline-border bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] text-[var(--text-primary)] text-sm font-semibold flex items-center gap-2 transition-all active:scale-98 cursor-pointer"
+              <a
+                href="/work"
+                className="px-6 py-3.5 rounded-full glass-panel text-sm font-semibold text-[#19232D] dark:text-[#E9E3D8] hover:border-[#2E4AF9] dark:hover:border-[#59BFD1] transition-colors inline-flex items-center gap-2"
               >
                 <span>{ctaSecondary}</span>
-              </button>
+              </a>
 
-              {whatsappNumber && (
-                <a
-                  href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-3 rounded-xl border hairline-border bg-[var(--bg-surface)] hover:text-emerald-600 text-[var(--text-secondary)] text-sm font-medium flex items-center gap-2 transition-colors"
-                  title="Direct WhatsApp Consultation"
+              {onOpenSandbox && (
+                <button
+                  type="button"
+                  onClick={onOpenSandbox}
+                  className="px-4 py-3.5 rounded-full text-sm font-medium text-[#475569] dark:text-[#B8C2CC] hover:text-[#2E4AF9] dark:hover:text-[#59BFD1] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  <MessageCircle className="w-4 h-4 text-emerald-500" />
-                  <span className="hidden sm:inline">WhatsApp Lead Engineer</span>
-                </a>
+                  <PlayCircle className="w-4 h-4 text-[#59BFD1]" />
+                  <span>Try Live Demos</span>
+                </button>
               )}
+            </div>
+
+            {/* Quiet Corporate & Direct Contact Links */}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-4 border-t hairline-border text-xs sm:text-sm text-[#64748B] dark:text-[#8392A5]">
+              <a
+                href="/company-profile"
+                className="inline-flex items-center gap-1.5 hover:text-[#19232D] dark:hover:text-[#E9E3D8] transition-colors font-medium"
+              >
+                <FileText className="w-3.5 h-3.5 text-[#D99B54]" />
+                <span>Company Profile (PDF)</span>
+              </a>
 
               {bookingUrl && (
                 <a
                   href={bookingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-3 rounded-xl border hairline-border bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-sm font-medium flex items-center gap-2 transition-colors"
+                  onClick={() => trackScheduleBooking('hero')}
+                  className="inline-flex items-center gap-1.5 hover:text-[#19232D] dark:hover:text-[#E9E3D8] transition-colors font-medium"
                 >
-                  <Calendar className="w-4 h-4 text-blue-500" />
-                  <span className="hidden md:inline">{bookingLabel}</span>
+                  <Calendar className="w-3.5 h-3.5 text-[#2E4AF9] dark:text-[#59BFD1]" />
+                  <span>Book a Discovery Call</span>
+                </a>
+              )}
+
+              {whatsappNumber && (
+                <a
+                  href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackContactWhatsApp('hero')}
+                  className="inline-flex items-center gap-1.5 hover:text-[#19232D] dark:hover:text-[#E9E3D8] transition-colors font-medium"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 text-[#59BFD1]" />
+                  <span>WhatsApp Us</span>
                 </a>
               )}
             </div>
-
-            {/* Architectural Proof Readouts */}
-            <div className="flex flex-wrap items-center gap-6 pt-4 border-t hairline-border text-xs font-mono text-[var(--text-secondary)]">
-              <div className="flex items-center gap-2">
-                <span className="font-semibold text-[var(--text-primary)]">{tel1Label}:</span>
-                <span className="px-2 py-0.5 rounded bg-[var(--bg-subtle)] border hairline-border font-bold text-emerald-600 dark:text-emerald-400">
-                  {tel1Val}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="font-semibold text-[var(--text-primary)]">{tel2Label}:</span>
-                <span className="px-2 py-0.5 rounded bg-[var(--bg-subtle)] border hairline-border font-bold text-[var(--text-primary)]">
-                  {tel2Val}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="font-semibold text-[var(--text-primary)]">{tel3Label}:</span>
-                <span className="px-2 py-0.5 rounded bg-[var(--bg-subtle)] border hairline-border font-bold text-[var(--accent-primary)]">
-                  {tel3Val}
-                </span>
-              </div>
-            </div>
           </div>
 
-          {/* Right Column: Architectural Cinema Card (5 Cols) */}
+          {/* Right Column: Brand-Framed Overview Video */}
           <div className="lg:col-span-5 w-full">
             <HeroVideoCard />
           </div>
         </div>
 
-        {/* =========================================================================
-            2. THE CENTERPIECE: LIVE INTERACTIVE APP SIMULATOR
-            ========================================================================= */}
-        {simulatorEnabled && (
-          <div className="w-full">
-            <div className="mb-3 flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
-              <span>[INTERACTIVE WORKBENCH] TEST ACTUAL ARCHITECTURAL MECHANICS</span>
-              <span className="hidden sm:inline">CLICK BUTTONS BELOW TO SIMULATE ACTIONS</span>
-            </div>
-
-            <LiveAppSimulator />
-          </div>
-        )}
-
-        {/* =========================================================================
-            3. FOUR ARCHITECTURAL PROOF PILLARS
-            ========================================================================= */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-6">
-          {proofPillars.map((pillar) => {
+        {/* 3 Core Brand Pillars (from DevCenterPoint_Brand_Kit) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {CORE_PILLARS.map((pillar) => {
             const Icon = pillar.icon;
             return (
-              <div 
+              <div
                 key={pillar.title}
-                className="p-5 rounded-2xl editorial-card flex flex-col justify-between space-y-3 group hover:border-[var(--accent-primary)] transition-colors duration-200"
+                className="glass-panel rounded-2xl p-6 space-y-3 hover:border-[#2E4AF9]/40 dark:hover:border-[#59BFD1]/40 transition-colors"
               >
-                <div className="flex items-center justify-between">
-                  <div className="w-9 h-9 rounded-xl bg-[var(--bg-subtle)] flex items-center justify-center text-[var(--accent-primary)] border hairline-border">
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <span className="text-[10px] font-mono font-semibold tracking-wider uppercase text-[var(--text-muted)]">
-                    {pillar.badge}
-                  </span>
+                <div className="w-10 h-10 rounded-xl bg-[var(--bg-subtle)] border hairline-border flex items-center justify-center">
+                  <Icon className={`w-5 h-5 ${pillar.accent}`} />
                 </div>
-
-                <div>
-                  <h3 className="text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed mt-1">
-                    {pillar.detail}
-                  </p>
-                </div>
+                <h2 className="text-lg font-bold text-[#19232D] dark:text-[#E9E3D8]">
+                  {pillar.title}
+                </h2>
+                <p className="text-sm text-[#475569] dark:text-[#B8C2CC] leading-relaxed">
+                  {pillar.description}
+                </p>
               </div>
             );
           })}
         </div>
-
       </div>
     </section>
   );

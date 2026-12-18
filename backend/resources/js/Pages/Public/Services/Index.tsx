@@ -40,10 +40,11 @@ export default function ServicesIndex(props: ServicesIndexProps) {
   return (
     <PublicPageShell
       cms={props}
+      breadcrumbs={[{ name: 'Services', path: '/services' }]}
       meta={{
-        title: 'Software Development Services — Web, ERP, AI & Cloud | DevCenterPoint',
+        title: 'Custom Software Services — Automation, Web & AI | DevCenterPoint',
         description:
-          'Custom software development services from a Dhaka-based engineering studio: SaaS platforms, enterprise ERP, AI systems, mobile apps and cloud infrastructure.',
+          'Business automation, custom web portals, ERP systems, and practical AI services from DevCenterPoint in Dhaka, Bangladesh—serving teams worldwide.',
         canonicalPath: '/services',
       }}
       extraJsonLd={({ origin, canonicalUrl }) =>
@@ -66,8 +67,8 @@ export default function ServicesIndex(props: ServicesIndexProps) {
     >
       <PageMasthead
         eyebrow="Services"
-        title="Custom Software Development Services"
-        description="Each discipline below is a service you can scope and commission directly. Every engagement is delivered by a senior squad with the architecture, testing and handover documentation included."
+        title="Software Built Around Your Business"
+        description="Practical services designed to replace manual work, unify your operations, and give your team software you own outright."
         crumbs={[{ label: 'Services' }]}
       />
 
@@ -134,9 +135,9 @@ export default function ServicesIndex(props: ServicesIndexProps) {
                         </ul>
                       )}
 
-                      <span className="mt-auto inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-primary)]">
-                        <span>Explore discipline</span>
-                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
+                      <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-[#2E4AF9] dark:text-[#59BFD1]">
+                        <span>Learn more</span>
+                        <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" />
                       </span>
                     </Link>
                   </motion.div>

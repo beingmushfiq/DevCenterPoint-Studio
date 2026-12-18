@@ -1,12 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { router } from '@inertiajs/react';
-import { Menu, X, ArrowUpRight, ChevronDown, Search } from 'lucide-react';
+import { Menu, X, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { ThemeToggle } from '../ThemeToggle';
-import { SoundToggle } from '../SoundToggle';
 import { DevCenterPointLogo } from '../DevCenterPointLogo';
-import { CommandPalette } from '../CommandPalette';
-import { BookingCta } from '../BookingCta';
-import { soundEngine } from '../../lib/soundEngine';
 import { HeaderMobileDrawer } from './HeaderMobileDrawer';
 import { useHeaderData, type NavLink } from './useHeaderData';
 import { useHeaderBehavior } from './useHeaderBehavior';
@@ -21,31 +17,17 @@ interface MegaNavLink extends NavLink {
 
 export const HeaderMegaMenu: React.FC<HeaderPresetProps> = ({ onOpenSandbox }) => {
   const header = useHeaderData();
-  const { scrolled, menuOpen, setMenuOpen, isMuted, handleNavClick, handleToggleSound } =
-    useHeaderBehavior();
-
+  const { scrolled, menuOpen, setMenuOpen, handleNavClick } = useHeaderBehavior();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
-  const [isCommandOpen, setIsCommandOpen] = useState(false);
 
   const navLinks = header.navLinks as MegaNavLink[];
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setIsCommandOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
 
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 border-b ${
+        className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 border-b print:hidden ${
           scrolled
-            ? 'bg-white/95 dark:bg-[#0a0a0a]/95 backdrop-blur-md border-slate-200 dark:border-white/10 shadow-sm'
+            ? 'bg-white/92 dark:bg-[#000F26]/92 backdrop-blur-md border-[var(--border-hairline)] shadow-sm'
             : 'bg-transparent border-transparent'
         }`}
       >
@@ -55,7 +37,6 @@ export const HeaderMegaMenu: React.FC<HeaderPresetProps> = ({ onOpenSandbox }) =
               href="/"
               onClick={(e) => {
                 e.preventDefault();
-                soundEngine.playClick();
                 if (window.location.pathname === '/') {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 } else {
@@ -68,7 +49,7 @@ export const HeaderMegaMenu: React.FC<HeaderPresetProps> = ({ onOpenSandbox }) =
               <DevCenterPointLogo variant="horizontal" size="sm" showTagline={false} />
             </a>
 
-            <nav className="hidden lg:flex items-center gap-1 text-sm font-semibold">
+            <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1 text-sm font-medium">
               {navLinks.map((link) => {
                 const hasChildren = !!link.children && link.children.length > 0;
                 const isOpen = openMenu === link.label;
@@ -80,43 +61,45 @@ export const HeaderMegaMenu: React.FC<HeaderPresetProps> = ({ onOpenSandbox }) =
                     onMouseEnter={() => hasChildren && setOpenMenu(link.label)}
                     onMouseLeave={() => hasChildren && setOpenMenu(null)}
                   >
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick(link.href)}
-                      className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                    <a
+                      href={link.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavClick(link.href);
+                      }}
+                      className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-[#475569] dark:text-[#B8C2CC] hover:text-[#19232D] dark:hover:text-[#E9E3D8] hover:bg-[var(--bg-subtle)] transition-colors whitespace-nowrap"
                       aria-haspopup={hasChildren || undefined}
                       aria-expanded={hasChildren ? isOpen : undefined}
                     >
                       <span>{link.label}</span>
                       {hasChildren && (
-                        <ChevronDown
-                          className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`}
-                        />
+                        <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                       )}
-                    </button>
+                    </a>
 
                     {hasChildren && isOpen && (
                       <div className="absolute left-0 top-full pt-2 w-72">
-                        <div className="rounded-2xl bg-white dark:bg-[#121212] border border-slate-200 dark:border-white/10 shadow-2xl p-2 space-y-1">
+                        <div className="glass-panel rounded-2xl p-2 space-y-1">
                           {link.children!.map((child) => (
-                            <button
+                            <a
                               key={`${child.label}-${child.href}`}
-                              type="button"
-                              onClick={() => {
+                              href={child.href}
+                              onClick={(e) => {
+                                e.preventDefault();
                                 setOpenMenu(null);
                                 handleNavClick(child.href);
                               }}
-                              className="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                              className="block w-full text-left px-3 py-2.5 rounded-xl hover:bg-[var(--bg-subtle)] transition-colors"
                             >
-                              <div className="text-xs font-bold text-slate-900 dark:text-white">
+                              <div className="text-sm font-semibold text-[#19232D] dark:text-[#E9E3D8]">
                                 {child.label}
                               </div>
                               {child.note && (
-                                <div className="text-[10px] text-slate-500 dark:text-slate-400">
+                                <div className="text-xs text-[#64748B] dark:text-[#8392A5]">
                                   {child.note}
                                 </div>
                               )}
-                            </button>
+                            </a>
                           ))}
                         </div>
                       </div>
@@ -127,40 +110,15 @@ export const HeaderMegaMenu: React.FC<HeaderPresetProps> = ({ onOpenSandbox }) =
             </nav>
 
             <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  soundEngine.playClick();
-                  setIsCommandOpen(true);
-                }}
-                className="hidden md:flex items-center justify-center w-9 h-9 rounded-full border border-slate-300 dark:border-white/15 bg-white dark:bg-[#1a1a1a] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#252525] hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer active:scale-95"
-                aria-label="Search site"
-                title="Search site"
-              >
-                <Search className="w-4 h-4" />
-              </button>
-
-              <SoundToggle />
-
               <ThemeToggle />
 
-              {header.showBooking && (
-                <BookingCta
-                  url={header.bookingUrl}
-                  label={header.bookingLabel}
-                  variant="secondary"
-                  size="sm"
-                  className="hidden sm:inline-flex"
-                />
-              )}
-
               <a
-                href="#contact"
+                href="/#contact"
                 onClick={(e) => {
                   e.preventDefault();
-                  handleNavClick('#contact');
+                  handleNavClick('/#contact');
                 }}
-                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition-colors cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2E4AF9] hover:bg-[#223CE0] text-white text-xs font-semibold transition-colors whitespace-nowrap"
               >
                 <span>Start a Project</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -168,32 +126,23 @@ export const HeaderMegaMenu: React.FC<HeaderPresetProps> = ({ onOpenSandbox }) =
 
               <button
                 type="button"
-                onClick={() => {
-                  soundEngine.playMenuToggle(!menuOpen);
-                  setMenuOpen(!menuOpen);
-                }}
-                className="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer lg:hidden"
-                aria-label="Toggle Studio Menu"
+                onClick={() => setMenuOpen(!menuOpen)}
+                className="inline-flex items-center justify-center w-9 h-9 rounded-full border hairline-border bg-[var(--bg-surface-solid)] text-[#19232D] dark:text-[#E9E3D8] transition-colors cursor-pointer lg:hidden"
+                aria-label={menuOpen ? 'Close Menu' : 'Open Menu'}
+                aria-expanded={menuOpen}
               >
                 {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-                <span className="hidden min-[380px]:inline text-xs font-bold">
-                  {menuOpen ? 'Close' : 'Menu'}
-                </span>
               </button>
             </div>
           </div>
         </div>
       </header>
 
-      <CommandPalette isOpen={isCommandOpen} onClose={() => setIsCommandOpen(false)} />
-
       <HeaderMobileDrawer
         isOpen={menuOpen}
         onClose={() => setMenuOpen(false)}
         onNavigate={handleNavClick}
         onOpenSandbox={onOpenSandbox}
-        isMuted={isMuted}
-        onToggleSound={handleToggleSound}
       />
     </>
   );

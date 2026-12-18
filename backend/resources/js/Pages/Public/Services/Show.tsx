@@ -55,6 +55,10 @@ export default function ServiceShow({ service, related = [], ...cms }: ServiceSh
   return (
     <PublicPageShell
       cms={cms}
+      breadcrumbs={[
+        { name: 'Services', path: '/services' },
+        { name: service.title, path: `/services/${service.slug}` },
+      ]}
       meta={{
         title: `${service.title} Services | DevCenterPoint`,
         description,
@@ -69,7 +73,14 @@ export default function ServiceShow({ service, related = [], ...cms }: ServiceSh
           description: service.description || service.tagline || '',
           url: canonicalUrl,
           provider: { '@id': `${origin}/#organization` },
-          areaServed: ['Worldwide', 'United States', 'Europe', 'Asia-Pacific'],
+          areaServed: [
+            'Bangladesh',
+            'United States',
+            'United Kingdom',
+            'European Union',
+            'Asia-Pacific',
+            'Worldwide',
+          ],
           ...(technologies.length ? { availableChannel: { '@type': 'ServiceChannel', serviceUrl: canonicalUrl } } : {}),
           hasOfferCatalog: {
             '@type': 'OfferCatalog',

@@ -27,6 +27,11 @@ export default function WorkShow({ work, related = [], ...cms }: WorkShowProps) 
   return (
     <PublicPageShell
       cms={cms}
+      breadcrumbs={[
+        { name: 'Work', path: '/work' },
+        { name: work.title, path: `/work/${work.slug}` },
+      ]}
+      pageImage={work.hero_image_url || work.thumbnail_url || undefined}
       meta={{
         title: `${work.title} — Case Study | DevCenterPoint`,
         description,

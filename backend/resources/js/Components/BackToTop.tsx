@@ -78,7 +78,7 @@ export const BackToTop: React.FC = () => {
             <button
               onClick={scrollToTop}
               aria-label="Back to top"
-              className="relative flex items-center justify-center w-11 h-11 rounded-xl bg-[var(--bg-surface)] backdrop-blur-md border hairline-border text-[var(--text-ink)] shadow-md hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] active:scale-95 transition-all duration-150 cursor-pointer focus:outline-none"
+              className="relative flex items-center justify-center w-11 h-11 rounded-full glass-panel text-[var(--text-ink)] shadow-md hover:border-[#2E4AF9] hover:text-[#2E4AF9] dark:hover:text-[#59BFD1] active:scale-95 transition-all duration-150 cursor-pointer focus:outline-none"
             >
               {/* SVG Scroll Progress Ring */}
               <svg
@@ -99,7 +99,7 @@ export const BackToTop: React.FC = () => {
                   cy={center}
                   r={radius}
                   fill="transparent"
-                  stroke="#0047FF"
+                  stroke="#2E4AF9"
                   strokeWidth={strokeWidth}
                   strokeDasharray={circumference}
                   strokeDashoffset={strokeDashoffset}

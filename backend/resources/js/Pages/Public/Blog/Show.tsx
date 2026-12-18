@@ -40,6 +40,18 @@ export default function BlogShow({ post, related = [], ...cms }: BlogShowProps) 
     <PublicPageShell
       cms={cms}
       ogType="article"
+      breadcrumbs={[
+        { name: 'Blog', path: '/blog' },
+        { name: post.title, path: `/blog/${post.slug}` },
+      ]}
+      pageImage={post.cover_image_url || undefined}
+      articleMeta={{
+        publishedTime: post.published_at || undefined,
+        modifiedTime: post.updated_at || undefined,
+        author: post.author_name || 'DevCenterPoint',
+        section: post.category || undefined,
+        tags,
+      }}
       meta={{
         title: `${post.seo_title || post.title} | DevCenterPoint`,
         description,
@@ -55,11 +67,18 @@ export default function BlogShow({ post, related = [], ...cms }: BlogShowProps) 
           image: ogImageUrl,
           ...(post.published_at ? { datePublished: post.published_at } : {}),
           ...(post.updated_at ? { dateModified: post.updated_at } : {}),
-          author: {
-            '@type': 'Organization',
-            name: post.author_name || 'DevCenterPoint',
-            url: origin,
-          },
+          author:
+            post.author_name && post.author_name.toLowerCase() !== 'devcenterpoint'
+              ? {
+                  '@type': 'Person',
+                  name: post.author_name,
+                  worksFor: { '@id': `${origin}/#organization` },
+                }
+              : {
+                  '@type': 'Organization',
+                  name: 'DevCenterPoint',
+                  url: `${origin}/`,
+                },
           publisher: { '@id': `${origin}/#organization` },
           mainEntityOfPage: { '@type': 'WebPage', '@id': `${canonicalUrl}#webpage` },
           ...(post.category ? { articleSection: post.category } : {}),

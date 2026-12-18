@@ -1,77 +1,299 @@
 # ==============================================================================
-# DevCenterPoint — Robots.txt Architecture
-# Optimized for Search Engines (Google, Bing) & Generative AI Search Agents
+# DevCenterPoint — RFC 9309 Robots Exclusion File
+# Global-first software studio (Dhaka, Bangladesh)
+# Policy: Maximum AI search/citation visibility with private routes protected
 # ==============================================================================
 
+# ------------------------------------------------------------------------------
+# Section 1: Universal Web Crawlers (Googlebot, Bingbot, Applebot, etc.)
+# ------------------------------------------------------------------------------
 User-agent: *
 Allow: /
 Allow: /build/
+Allow: /brand/
 Allow: /logo*.svg
-Allow: /favicon.svg
-Allow: /og-image.*
+Allow: /favicon*
+Allow: /apple-touch-icon.png
+Allow: /og-image.png
 Allow: /launch_video*.mp4
 Allow: /sitemap.xml
+Allow: /feed.xml
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /company-profile
+Allow: /services
+Allow: /work
+Allow: /blog
 Allow: /solutions/
+Disallow: /admin
 Disallow: /admin/
-Disallow: /super-admin/login
+Disallow: /super-admin
+Disallow: /super-admin/
 Disallow: /dashboard
 Disallow: /profile
+Disallow: /login
 Disallow: /register
 Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /verify-email
 Disallow: /confirm-password
-Disallow: /newsletter/unsubscribe/
+Disallow: /newsletter/
 Disallow: /inquiry
 
 # ------------------------------------------------------------------------------
-# Generative AI & Answer Engine Search Crawlers (AEO / GEO Permitted)
+# Section 2: Generative AI & Answer Engine Crawlers (RFC 9309 safe)
+# Private Disallow directives are repeated per group so specificity overrides
+# never expose admin, auth, or utility routes.
 # ------------------------------------------------------------------------------
-User-agent: GPTBot
+User-agent: OAI-SearchBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Disallow: /admin
+Disallow: /admin/
+Disallow: /super-admin
+Disallow: /super-admin/
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /confirm-password
+Disallow: /newsletter/
+Disallow: /inquiry
 
 User-agent: ChatGPT-User
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Disallow: /admin
+Disallow: /admin/
+Disallow: /super-admin
+Disallow: /super-admin/
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /confirm-password
+Disallow: /newsletter/
+Disallow: /inquiry
+
+User-agent: GPTBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /admin
+Disallow: /admin/
+Disallow: /super-admin
+Disallow: /super-admin/
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /confirm-password
+Disallow: /newsletter/
+Disallow: /inquiry
 
 User-agent: Google-Extended
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Disallow: /admin
+Disallow: /admin/
+Disallow: /super-admin
+Disallow: /super-admin/
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /confirm-password
+Disallow: /newsletter/
+Disallow: /inquiry
 
 User-agent: PerplexityBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Disallow: /admin
+Disallow: /admin/
+Disallow: /super-admin
+Disallow: /super-admin/
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /confirm-password
+Disallow: /newsletter/
+Disallow: /inquiry
+
+User-agent: Claude-SearchBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /admin
+Disallow: /admin/
+Disallow: /super-admin
+Disallow: /super-admin/
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /confirm-password
+Disallow: /newsletter/
+Disallow: /inquiry
+
+User-agent: Claude-User
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /admin
+Disallow: /admin/
+Disallow: /super-admin
+Disallow: /super-admin/
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /confirm-password
+Disallow: /newsletter/
+Disallow: /inquiry
 
 User-agent: ClaudeBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Disallow: /admin
+Disallow: /admin/
+Disallow: /super-admin
+Disallow: /super-admin/
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /confirm-password
+Disallow: /newsletter/
+Disallow: /inquiry
 
 User-agent: anthropic-ai
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Disallow: /admin
+Disallow: /admin/
+Disallow: /super-admin
+Disallow: /super-admin/
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /confirm-password
+Disallow: /newsletter/
+Disallow: /inquiry
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /super-admin
+Disallow: /super-admin/
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /confirm-password
+Disallow: /newsletter/
+Disallow: /inquiry
 
 User-agent: Amazonbot
 Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /super-admin
+Disallow: /super-admin/
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /confirm-password
+Disallow: /newsletter/
+Disallow: /inquiry
 
 User-agent: meta-externalagent
 Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /super-admin
+Disallow: /super-admin/
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /confirm-password
+Disallow: /newsletter/
+Disallow: /inquiry
 
 User-agent: Cohere-ai
 Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /super-admin
+Disallow: /super-admin/
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /confirm-password
+Disallow: /newsletter/
+Disallow: /inquiry
 
 # ------------------------------------------------------------------------------
-# Search Engine Sitemaps & LLM Context Directives
+# Section 3: Low-Value Bulk Scrapers
+# ------------------------------------------------------------------------------
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+# ------------------------------------------------------------------------------
+# Section 4: XML Sitemap Declaration
 # ------------------------------------------------------------------------------
 Sitemap: https://devcenterpoint.com/sitemap.xml

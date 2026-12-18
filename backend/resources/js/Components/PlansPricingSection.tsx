@@ -1,13 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import {
-  CreditCard,
-  Check,
-  ArrowRight,
-  Shield,
-  Clock,
-  Users,
-} from 'lucide-react';
+import { Check, ArrowRight, Clock, ShieldCheck } from 'lucide-react';
 
 export type CurrencyKey = 'USD' | 'EUR' | 'GBP' | 'BDT';
 
@@ -45,25 +37,18 @@ interface Props {
   onSelectPlan?: (plan: PlanData) => void;
 }
 
-const CURRENCIES: Record<CurrencyKey, { symbol: string; flag: string; label: string }> = {
-  USD: { symbol: '$', flag: '🇺🇸', label: 'USD' },
-  EUR: { symbol: '€', flag: '🇪🇺', label: 'EUR' },
-  GBP: { symbol: '£', flag: '🇬🇧', label: 'GBP' },
-  BDT: { symbol: '৳', flag: '🇧🇩', label: 'BDT' },
-};
+const CURRENCIES: CurrencyKey[] = ['USD', 'EUR', 'GBP', 'BDT'];
 
 export const PlansPricingSection: React.FC<Props> = ({
   plans = [],
   isVisible = false,
-  heading = 'Transparent Engineering Engagements',
-  subheading = 'Predictable milestones, dedicated senior squads, and zero-compromise system architecture.',
+  heading = 'Engagement Options',
+  subheading = 'Clear milestones, straightforward pricing, and full ownership of your software.',
   onSelectPlan,
 }) => {
-  if (!isVisible || !plans || plans.length === 0) {
-    return null;
-  }
-
   const [activeCurrency, setActiveCurrency] = useState<CurrencyKey>('USD');
+
+  if (!isVisible || !plans || plans.length === 0) return null;
 
   const getPrice = (plan: PlanData): string => {
     switch (activeCurrency) {
@@ -82,129 +67,126 @@ export const PlansPricingSection: React.FC<Props> = ({
   const handlePlanClick = (plan: PlanData) => {
     if (onSelectPlan) {
       onSelectPlan(plan);
+    } else if (plan.cta_url) {
+      window.open(plan.cta_url, '_blank', 'noopener,noreferrer');
     } else {
       const contactEl = document.getElementById('contact');
-      if (contactEl) {
-        contactEl.scrollIntoView({ behavior: 'smooth' });
-      }
+      if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
-    <section id="pricing" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative bg-[var(--bg-canvas)] text-[var(--text-primary)] border-t hairline-border transition-colors duration-300">
-      <div className="max-w-7xl mx-auto space-y-12">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-subtle)] border hairline-border text-[var(--accent-primary)] text-xs font-mono font-medium">
-            <CreditCard className="w-3.5 h-3.5" />
-            <span>07 — COMMERCIAL FRAMEWORKS</span>
+    <section
+      id="pricing"
+      className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[var(--bg-canvas)] text-[#19232D] dark:text-[#E9E3D8] border-t hairline-border transition-colors duration-300"
+    >
+      <div className="max-w-7xl mx-auto space-y-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#D99B54]">
+              Engagement Models
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#19232D] dark:text-[#E9E3D8]">
+              {heading}
+            </h2>
+            <p className="text-base text-[#475569] dark:text-[#B8C2CC]">{subheading}</p>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">
-            {heading}
-          </h2>
-
-          <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-            {subheading}
-          </p>
-
-          {/* Currency Switcher */}
-          <div className="pt-2 flex justify-center">
-            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--bg-subtle)] border hairline-border">
-              {(Object.keys(CURRENCIES) as CurrencyKey[]).map((curr) => {
-                const isSelected = activeCurrency === curr;
-                return (
-                  <button
-                    key={curr}
-                    type="button"
-                    onClick={() => setActiveCurrency(curr)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                      isSelected
-                        ? 'bg-[#121316] text-white dark:bg-white dark:text-[#121316] shadow-xs'
-                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                    }`}
-                  >
-                    <span>{CURRENCIES[curr].flag}</span>
-                    <span>{CURRENCIES[curr].label}</span>
-                  </button>
-                );
-              })}
-            </div>
+          <div className="inline-flex items-center p-1 rounded-full bg-[var(--bg-subtle)] border hairline-border shrink-0">
+            {CURRENCIES.map((curr) => (
+              <button
+                key={curr}
+                type="button"
+                onClick={() => setActiveCurrency(curr)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                  activeCurrency === curr
+                    ? 'bg-[#2E4AF9] text-white'
+                    : 'text-[#475569] dark:text-[#B8C2CC] hover:text-[#19232D] dark:hover:text-[#E9E3D8]'
+                }`}
+              >
+                {curr}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {plans.map((plan, idx) => {
-            const isFeatured = plan.is_featured;
-            const price = getPrice(plan);
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          {plans.map((plan) => (
+            <div
+              key={plan.id}
+              className={`glass-panel rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden ${
+                plan.is_featured ? 'border-[#2E4AF9] dark:border-[#59BFD1]' : ''
+              }`}
+            >
+              {plan.is_featured && <div className="amber-rule absolute top-0 inset-x-0" aria-hidden="true" />}
 
-            return (
-              <div
-                key={plan.id || idx}
-                className={`rounded-2xl p-6 flex flex-col justify-between transition-all duration-200 relative editorial-card ${
-                  isFeatured
-                    ? 'border-[var(--accent-primary)] ring-1 ring-[var(--accent-primary)] bg-[var(--accent-subtle)]'
-                    : 'hover:border-[var(--border-strong)]'
-                }`}
-              >
-                {isFeatured && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-md bg-[var(--accent-primary)] text-white text-[10px] font-mono font-bold uppercase tracking-wider">
-                    Recommended
-                  </div>
-                )}
-
-                <div className="space-y-4">
-                  <div className="space-y-1">
-                    {plan.badge && (
-                      <span className="tech-tag text-[10px]">
-                        {plan.badge}
-                      </span>
-                    )}
-                    <h3 className="text-lg font-bold text-[var(--text-primary)]">
-                      {plan.name}
-                    </h3>
-                    {plan.tagline && (
-                      <p className="text-xs text-[var(--text-secondary)] leading-snug line-clamp-2">
-                        {plan.tagline}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="pt-2 pb-2 border-y hairline-border space-y-0.5">
-                    <div className="text-2xl font-mono font-extrabold text-[var(--text-primary)]">
-                      {price}
-                    </div>
-                    <div className="text-[10px] font-mono uppercase text-[var(--text-muted)]">
-                      {plan.billing_period || plan.pricing_model}
-                    </div>
-                  </div>
-
-                  {plan.features && plan.features.length > 0 && (
-                    <ul className="space-y-2 text-xs text-[var(--text-secondary)] pt-1">
-                      {plan.features.map((feat, fIdx) => (
-                        <li key={fIdx} className="flex items-start gap-2">
-                          <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
+              <div className="space-y-5">
+                <div className="space-y-2">
+                  {plan.badge && (
+                    <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--accent-subtle)] text-[#2E4AF9] dark:text-[#59BFD1] border hairline-border">
+                      {plan.badge}
+                    </span>
+                  )}
+                  <h3 className="text-xl font-bold text-[#19232D] dark:text-[#E9E3D8]">
+                    {plan.name}
+                  </h3>
+                  {plan.tagline && (
+                    <p className="text-sm text-[#475569] dark:text-[#B8C2CC]">{plan.tagline}</p>
                   )}
                 </div>
 
-                <div className="pt-6">
-                  <button
-                    type="button"
-                    onClick={() => handlePlanClick(plan)}
-                    className="w-full py-2.5 px-4 rounded-xl editorial-btn-primary text-xs flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <span>{plan.cta_text || 'Configure Scope'}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                <div className="py-4 border-y hairline-border">
+                  <div className="text-3xl font-bold text-[#19232D] dark:text-[#E9E3D8]">
+                    {getPrice(plan)}
+                  </div>
+                  {plan.billing_period && (
+                    <div className="text-xs text-[#64748B] dark:text-[#8392A5] mt-1">
+                      {plan.billing_period}
+                    </div>
+                  )}
                 </div>
+
+                <div className="space-y-2 text-xs text-[#475569] dark:text-[#B8C2CC]">
+                  {plan.timeline_estimate && (
+                    <div className="flex items-center gap-2">
+                      <Clock className="w-3.5 h-3.5 text-[#59BFD1]" />
+                      <span>Timeline: {plan.timeline_estimate}</span>
+                    </div>
+                  )}
+                  {plan.sla_commitment && (
+                    <div className="flex items-center gap-2">
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#D99B54]" />
+                      <span>{plan.sla_commitment}</span>
+                    </div>
+                  )}
+                </div>
+
+                {Array.isArray(plan.features) && plan.features.length > 0 && (
+                  <ul className="space-y-2.5 pt-2">
+                    {plan.features.map((feat, i) => (
+                      <li key={i} className="flex items-start gap-2.5 text-sm text-[#19232D] dark:text-[#E9E3D8]">
+                        <Check className="w-4 h-4 text-[#59BFD1] shrink-0 mt-0.5" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
-            );
-          })}
+
+              <button
+                type="button"
+                onClick={() => handlePlanClick(plan)}
+                className={`mt-8 w-full px-5 py-3 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                  plan.is_featured
+                    ? 'editorial-btn-primary'
+                    : 'bg-[var(--bg-subtle)] text-[#19232D] dark:text-[#E9E3D8] border hairline-border hover:border-[#2E4AF9]'
+                }`}
+              >
+                <span>{plan.cta_text || 'Discuss This Option'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -3,7 +3,6 @@
 /* Self-hosted, subsetted fonts (Fontsource). Bundled by Vite so the browser
    never blocks on a third-party stylesheet request to fonts.googleapis.com. */
 @import "@fontsource-variable/plus-jakarta-sans";
-@import "@fontsource-variable/space-grotesk";
 @import "@fontsource-variable/jetbrains-mono";
 @import "lenis/dist/lenis.css";
 
@@ -75,7 +74,7 @@ html.theme-vt::view-transition-new(root) {
 @layer base {
   :root {
     --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-display: 'Space Grotesk Variable', 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', monospace;
   }
 
@@ -146,39 +145,39 @@ html.theme-vt::view-transition-new(root) {
 
 html.dark ::-webkit-scrollbar-track,
 body.dark ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #000F26;
 }
 
 html.light ::-webkit-scrollbar-track,
 body.light ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #F4F7FA;
 }
 
 html.dark ::-webkit-scrollbar-thumb,
 body.dark ::-webkit-scrollbar-thumb {
-  background: #2a2a2a;
+  background: #19232D;
   border-radius: 4px;
 }
 
 html.light ::-webkit-scrollbar-thumb,
 body.light ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #CBD5E1;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2563eb;
+  background: #2E4AF9;
 }
 
 /* Dedicated modal and container scrollbar styling consistent with global theme */
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 #f1f5f9;
+  scrollbar-color: #CBD5E1 #F4F7FA;
 }
 
 html.dark .custom-scrollbar,
 body.dark .custom-scrollbar {
-  scrollbar-color: #2a2a2a #121212;
+  scrollbar-color: #2A3948 #000F26;
 }
 
 .custom-scrollbar::-webkit-scrollbar {
@@ -187,27 +186,27 @@ body.dark .custom-scrollbar {
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #F4F7FA;
   border-radius: 9999px;
 }
 
 html.dark .custom-scrollbar::-webkit-scrollbar-track {
-  background: #141414;
+  background: #000F26;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #CBD5E1;
   border-radius: 9999px;
-  border: 1.5px solid #f1f5f9;
+  border: 1.5px solid #F4F7FA;
 }
 
 html.dark .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #2a2a2a;
-  border: 1.5px solid #141414;
+  background: #2A3948;
+  border: 1.5px solid #000F26;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #2563eb;
+  background: #2E4AF9;
 }
 
 /* Bento Grid overlay helper */
@@ -302,69 +301,105 @@ html.light .animate-shimmer::after {
 }
 
 /* ==========================================================================
-   Architectural Editorial Design System Tokens & Precision Surfaces
+   DevCenterPoint Brand Kit Design Tokens
+   Light Mode Default: Pure White (#FFFFFF) architectural frosted-glass
+   Dark Mode Toggle:   Obsidian Navy (#000F26) smoked-glass
    ========================================================================== */
 
 :root {
-  --bg-canvas: #FBFBF9;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #F3F3EF;
+  --brand-obsidian: #000F26;
+  --brand-slate: #19232D;
+  --brand-blue: #2E4AF9;
+  --brand-cyan: #59BFD1;
+  --brand-amber: #D99B54;
+  --brand-alabaster: #E9E3D8;
+
+  --bg-canvas: #FFFFFF;
+  --bg-surface: rgba(255, 255, 255, 0.88);
+  --bg-surface-solid: #FFFFFF;
+  --bg-subtle: #F4F7FA;
   --bg-elevated: #FFFFFF;
-  
-  --text-primary: #121316;
-  --text-ink: #121316;
-  --text-secondary: #525560;
-  --text-muted: #848792;
-  
-  --border-hairline: #E6E6E0;
-  --border-strong: #CECFD6;
-  
-  --accent-primary: #0047FF;
-  --accent-primary-hover: #0036C8;
-  --accent-subtle: #EEF3FF;
+
+  --text-primary: #19232D;
+  --text-ink: #19232D;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  --border-hairline: rgba(25, 35, 45, 0.10);
+  --border-strong: rgba(25, 35, 45, 0.20);
+
+  --accent-primary: #2E4AF9;
+  --accent-primary-hover: #223CE0;
+  --accent-cyan: #59BFD1;
+  --accent-amber: #D99B54;
+  --accent-subtle: rgba(46, 74, 249, 0.08);
   --accent-success: #0E8345;
-  --accent-warning: #D97706;
+  --accent-warning: #B87B32;
 }
 
 html.dark,
 body.dark {
-  --bg-canvas: #0C0D10;
-  --bg-surface: #13151A;
-  --bg-subtle: #1B1E25;
-  --bg-elevated: #222630;
-  
-  --text-primary: #F4F4F6;
-  --text-ink: #F4F4F6;
-  --text-secondary: #9FA3AF;
-  --text-muted: #646875;
-  
-  --border-hairline: #1F222B;
-  --border-strong: #2F3340;
-  
-  --accent-primary: #3B75FF;
-  --accent-primary-hover: #2662F0;
-  --accent-subtle: rgba(59, 117, 255, 0.12);
-  --accent-success: #10B981;
-  --accent-warning: #F59E0B;
+  --bg-canvas: #000F26;
+  --bg-surface: rgba(25, 35, 45, 0.72);
+  --bg-surface-solid: #111D30;
+  --bg-subtle: rgba(25, 35, 45, 0.92);
+  --bg-elevated: #19232D;
+
+  --text-primary: #E9E3D8;
+  --text-ink: #E9E3D8;
+  --text-secondary: #B8C2CC;
+  --text-muted: #8392A5;
+
+  --border-hairline: rgba(233, 227, 216, 0.12);
+  --border-strong: rgba(89, 191, 209, 0.30);
+
+  --accent-primary: #2E4AF9;
+  --accent-primary-hover: #4A63FA;
+  --accent-cyan: #59BFD1;
+  --accent-amber: #D99B54;
+  --accent-subtle: rgba(46, 74, 249, 0.16);
+  --accent-success: #59BFD1;
+  --accent-warning: #D99B54;
 }
 
-/* Drafting millimeter background grid */
+/* Subtle architectural millimeter grid matching Brand Kit covers */
 .editorial-grid {
-  background-image: 
+  background-image:
     linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
     linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-size: 64px 64px;
 }
 
-/* High-craft architectural card surface */
-.editorial-card {
+/* Brand Kit smoked / frosted glass card surface */
+.editorial-card,
+.glass-panel {
   background-color: var(--bg-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border-hairline);
-  box-shadow: 0 1px 2px rgba(18, 19, 22, 0.03), 0 8px 24px -12px rgba(18, 19, 22, 0.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 1px 2px rgba(0, 15, 38, 0.04),
+    0 12px 32px -18px rgba(0, 15, 38, 0.10);
 }
 
-html.dark .editorial-card {
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 32px -16px rgba(0, 0, 0, 0.5);
+html.dark .editorial-card,
+html.dark .glass-panel {
+  box-shadow:
+    inset 0 1px 0 rgba(233, 227, 216, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 18px 42px -20px rgba(0, 0, 0, 0.65);
+}
+
+/* Warm Amber hairline rule inspired by universal_cover_smoked_glass_full */
+.amber-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(217, 155, 84, 0.78) 50%, transparent 100%);
+}
+
+.amber-rule-left {
+  height: 2px;
+  background: linear-gradient(90deg, #D99B54 0%, rgba(217, 155, 84, 0.25) 70%, transparent 100%);
 }
 
 /* Hairline border divider */
@@ -374,63 +409,103 @@ html.dark .editorial-card {
 
 /* Studio Pill Navigation Bar */
 .studio-nav-bar {
-  background-color: rgba(251, 251, 249, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-hairline);
+  box-shadow: 0 8px 28px -14px rgba(0, 15, 38, 0.12);
 }
 
 html.dark .studio-nav-bar {
-  background-color: rgba(12, 13, 16, 0.88);
+  background-color: rgba(0, 15, 38, 0.82);
   border-color: var(--border-hairline);
+  box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.65);
 }
 
-/* Status indicator pulse */
+/* Status indicator pulse (uses System Cyan in dark mode) */
 .status-beacon-live {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 9999px;
-  background-color: var(--accent-success);
-  box-shadow: 0 0 0 0 rgba(14, 131, 69, 0.6);
-  animation: beacon-pulse 2.2s infinite cubic-bezier(0.66, 0, 0, 1);
+  background-color: var(--accent-cyan);
+  box-shadow: 0 0 0 0 rgba(89, 191, 209, 0.55);
+  animation: beacon-pulse 2.4s infinite cubic-bezier(0.66, 0, 0, 1);
 }
 
 @keyframes beacon-pulse {
   to {
-    box-shadow: 0 0 0 8px rgba(14, 131, 69, 0);
+    box-shadow: 0 0 0 7px rgba(89, 191, 209, 0);
   }
 }
 
-/* Technical micro tag */
+/* Subtle metadata tag */
 .tech-tag {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  padding: 3px 8px;
-  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 9999px;
   border: 1px solid var(--border-hairline);
   background: var(--bg-subtle);
   color: var(--text-secondary);
 }
 
-/* Primary tactical button */
+/* Primary action button */
 .editorial-btn-primary {
-  background-color: var(--text-primary);
-  color: var(--bg-canvas);
-  border: 1px solid var(--text-primary);
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+  border: 1px solid var(--accent-primary);
   font-weight: 600;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .editorial-btn-primary:hover {
-  background-color: var(--accent-primary);
-  border-color: var(--accent-primary);
+  background-color: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
   color: #FFFFFF;
   transform: translateY(-1px);
+  box-shadow: 0 10px 24px -10px rgba(46, 74, 249, 0.55);
 }
 
 .editorial-btn-primary:active {
   transform: translateY(0);
+}
+
+/* Print stylesheet for ATS-friendly /company-profile PDF export */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 15mm;
+  }
+
+  html,
+  body,
+  html.dark,
+  body.dark {
+    background: #FFFFFF !important;
+    color: #19232D !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-clean-surface {
+    background: #FFFFFF !important;
+    color: #19232D !important;
+    border-color: rgba(25, 35, 45, 0.18) !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  a {
+    color: #19232D !important;
+    text-decoration: none !important;
+  }
+
+  section,
+  article > section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
 
 /* ==========================================================================

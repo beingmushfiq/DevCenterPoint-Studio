@@ -62,8 +62,12 @@ export default function SolutionShow({
   return (
     <PublicPageShell
       cms={cms}
+      breadcrumbs={[
+        { name: 'Services', path: '/services' },
+        { name: solution.title, path: `/solutions/${solution.slug}` },
+      ]}
       meta={{
-        title: `${solution.title} | Enterprise Solutions | DevCenterPoint`,
+        title: `${solution.title} | DevCenterPoint`,
         description,
         canonicalPath: `/solutions/${solution.slug}`,
       }}
@@ -73,51 +77,25 @@ export default function SolutionShow({
           '@id': `${canonicalUrl}#software`,
           name: solution.title,
           applicationCategory: solution.category || 'BusinessApplication',
-          operatingSystem: 'Cloud / Kubernetes / Web Browser / Mobile',
-          description: solution.tagline || '',
+          operatingSystem: 'Web Browser',
+          description: solution.tagline || description,
           url: solution.live_url || canonicalUrl,
           image: ogImageUrl,
           provider: { '@id': `${origin}/#organization` },
           offers: {
             '@type': 'Offer',
-            price: 'Custom',
-            priceCurrency: 'USD',
             availability: 'https://schema.org/InStock',
             seller: { '@id': `${origin}/#organization` },
           },
         },
-        {
-          '@type': 'FAQPage',
-          '@id': `${canonicalUrl}#faq`,
-          mainEntity: [
-            {
-              '@type': 'Question',
-              name: `What business outcomes does the ${solution.title} deliver?`,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: `${solution.tagline}. Speed to market: ${businessOutcomes.speedToMarket || '6 to 8 weeks'}. Impact: ${businessOutcomes.impact || 'Immediate operational efficiency'}. Security: ${businessOutcomes.security || 'Enterprise RBAC and strict audit compliance'}.`,
-              },
-            },
-            {
-              '@type': 'Question',
-              name: `What are the core deliverables of this solution?`,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: deliverables.length
-                  ? deliverables.join('. ')
-                  : 'Full production source code, architecture runbooks, cloud infrastructure scripts, and SLAs.',
-              },
-            },
-          ],
-        },
       ]}
     >
       <PageMasthead
-        eyebrow={solution.category || 'Enterprise Solution'}
+        eyebrow={solution.category || 'Business Solution'}
         title={solution.title}
         description={solution.tagline || undefined}
         crumbs={[
-          { label: 'Solutions', href: '/#solutions' },
+          { label: 'Services', href: '/services' },
           { label: solution.title },
         ]}
       >
@@ -423,7 +401,7 @@ export default function SolutionShow({
                       href={solution.admin_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 text-white font-bold text-xs shadow-lg shadow-blue-600/30 hover:bg-blue-500 transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#2E4AF9] text-white font-semibold text-xs shadow-lg shadow-[#2E4AF9]/25 hover:bg-[#223CE0] transition-colors"
                     >
                       <span>Launch Admin Console</span>
                       <ExternalLink className="w-3.5 h-3.5" />

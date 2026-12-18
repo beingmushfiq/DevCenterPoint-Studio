@@ -8,49 +8,47 @@ use Illuminate\Database\Seeder;
 class AppearanceLinkSeeder extends Seeder
 {
     /**
-     * Repoint the header, drawer and footer navigation settings at real URLs.
+     * Align the header, drawer and footer navigation links with the
+     * streamlined public site and the new /company-profile page.
      *
-     * Idempotent: each key is matched on its name and written in place, so the
-     * deploy script can re-run this on an already-populated production database.
-     * It exists because the full DatabaseSeeder only runs when the database is
-     * empty, so a corrected default would otherwise never reach a live site that
-     * still holds the previous hash-only links.
-     *
-     * Links at dedicated routes use real paths so crawlers can follow them.
-     * Homepage-only sections use `/#anchor` so they still resolve when the
-     * header or footer is rendered on a standalone page. `#contact` stays
-     * in-page because every public page renders the inquiry section.
+     * Idempotent: updates the navigation keys in place so production databases
+     * drop removed anchors (/#architecture, /#tech, /#metrics).
      */
     public function run(): void
     {
         $settings = [
             'header_nav_links' => [
-                ['label' => 'Work', 'href' => '/work'],
                 ['label' => 'Services', 'href' => '/services'],
+                ['label' => 'Work', 'href' => '/work'],
+                ['label' => 'Company Profile', 'href' => '/company-profile'],
                 ['label' => 'Blog', 'href' => '/blog'],
-                ['label' => 'Architecture', 'href' => '/#architecture'],
-                ['label' => 'Process', 'href' => '/#process'],
+                ['label' => 'Contact', 'href' => '/#contact'],
             ],
             'header_drawer_links' => [
-                ['label' => 'Selected Work', 'href' => '/work', 'note' => '9 Production Systems'],
-                ['label' => 'Services & Capabilities', 'href' => '/services', 'note' => 'Full-stack & AI'],
-                ['label' => 'Engineering Blog', 'href' => '/blog', 'note' => 'Guides & Case Notes'],
-                ['label' => 'Sprint Methodology', 'href' => '/#process', 'note' => 'Discovery to Deployment'],
-                ['label' => 'Start Project Collaboration', 'href' => '/#contact', 'note' => 'Scope & Architecture Estimator'],
+                ['label' => 'Services', 'href' => '/services', 'note' => 'Automation, custom software & AI'],
+                ['label' => 'Selected Work', 'href' => '/work', 'note' => 'Delivered business systems'],
+                ['label' => 'Company Profile', 'href' => '/company-profile', 'note' => 'Executive overview & PDF'],
+                ['label' => 'Blog', 'href' => '/blog', 'note' => 'Practical guides & updates'],
+                ['label' => 'How We Work', 'href' => '/#process', 'note' => '4 clear steps to launch'],
+                ['label' => 'FAQ', 'href' => '/#faq', 'note' => 'Ownership, timelines & support'],
             ],
             'footer_columns' => [
                 [
-                    'title' => 'Navigation',
+                    'title' => 'Company',
                     'links' => [
                         ['label' => 'Services', 'href' => '/services'],
                         ['label' => 'Selected Work', 'href' => '/work'],
-                        ['label' => 'Engineering Blog', 'href' => '/blog'],
-                        ['label' => 'Architecture', 'href' => '/#architecture'],
-                        ['label' => 'Tech Ecosystem', 'href' => '/#tech'],
-                        ['label' => 'Lifecycle Process', 'href' => '/#process'],
-                        ['label' => 'Principles', 'href' => '/#about'],
-                        ['label' => 'FAQ & Engagement', 'href' => '/#faq'],
-                        ['label' => 'Start Project', 'href' => '#contact'],
+                        ['label' => 'Company Profile (PDF)', 'href' => '/company-profile'],
+                        ['label' => 'Blog', 'href' => '/blog'],
+                    ],
+                ],
+                [
+                    'title' => 'Working Together',
+                    'links' => [
+                        ['label' => 'How We Work', 'href' => '/#process'],
+                        ['label' => 'Client Outcomes', 'href' => '/#testimonials'],
+                        ['label' => 'Common Questions', 'href' => '/#faq'],
+                        ['label' => 'Start a Project', 'href' => '/#contact'],
                     ],
                 ],
             ],

@@ -8,19 +8,13 @@ export interface Crumb {
 }
 
 interface PageMastheadProps {
-  /** Small uppercase eyebrow above the heading. */
   eyebrow: string;
   title: string;
   description?: string;
-  /** Breadcrumb trail, excluding the leading "Home" crumb. */
   crumbs?: Crumb[];
   children?: React.ReactNode;
 }
 
-/**
- * The heading block shared by every standalone public page. Sits clear of the
- * fixed header (`pt-32`) so the server-rendered `<h1>` is never clipped.
- */
 export const PageMasthead: React.FC<PageMastheadProps> = ({
   eyebrow,
   title,
@@ -29,46 +23,50 @@ export const PageMasthead: React.FC<PageMastheadProps> = ({
   children,
 }) => {
   return (
-    <section className="relative pt-32 pb-14 sm:pt-40 sm:pb-20 bg-[var(--bg-canvas)] text-[var(--text-ink)] border-b hairline-border overflow-hidden transition-colors duration-300">
+    <section className="relative pt-32 pb-14 sm:pt-40 sm:pb-20 bg-[var(--bg-canvas)] text-[#19232D] dark:text-[#E9E3D8] border-b hairline-border overflow-hidden transition-colors duration-300">
+      <div
+        className="absolute inset-0 pointer-events-none z-0 opacity-45 editorial-grid [mask-image:radial-gradient(ellipse_at_top,black_15%,transparent_75%)]"
+        aria-hidden="true"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Breadcrumbs mirror the BreadcrumbList in the JSON-LD graph. */}
         <nav aria-label="Breadcrumb" className="mb-6">
-          <ol className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)]">
+          <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#64748B] dark:text-[#8392A5]">
             <li>
-              <Link href="/" className="hover:text-[var(--accent-primary)] transition-colors">
-                Studio
+              <Link href="/" className="hover:text-[#2E4AF9] dark:hover:text-[#59BFD1] transition-colors">
+                Home
               </Link>
             </li>
             {crumbs.map((crumb, idx) => (
               <li key={`${crumb.label}-${idx}`} className="flex items-center gap-1.5">
-                <ChevronRight className="w-3 h-3 text-[var(--border-hairline)]" />
+                <ChevronRight className="w-3.5 h-3.5 opacity-50" />
                 {crumb.href ? (
                   <Link
                     href={crumb.href}
-                    className="hover:text-[var(--accent-primary)] transition-colors"
+                    className="hover:text-[#2E4AF9] dark:hover:text-[#59BFD1] transition-colors"
                   >
                     {crumb.label}
                   </Link>
                 ) : (
-                  <span className="text-[var(--text-ink)]">{crumb.label}</span>
+                  <span className="text-[#19232D] dark:text-[#E9E3D8] font-semibold">{crumb.label}</span>
                 )}
               </li>
             ))}
           </ol>
         </nav>
 
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)] bg-[var(--accent-subtle)] border hairline-border px-3 py-1 rounded-full mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)]" />
-            <span>{eyebrow}</span>
-          </div>
+        <div className="max-w-3xl space-y-4">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#D99B54]">
+            {eyebrow}
+          </p>
 
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-[var(--text-ink)] text-balance">
+          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#19232D] dark:text-[#E9E3D8] leading-[1.1] text-balance">
             {title}
           </h1>
 
+          <div className="amber-rule-left w-24" aria-hidden="true" />
+
           {description && (
-            <p className="mt-4 text-sm sm:text-base text-[var(--text-muted)] font-normal leading-relaxed">
+            <p className="text-base sm:text-lg text-[#475569] dark:text-[#B8C2CC] leading-relaxed">
               {description}
             </p>
           )}

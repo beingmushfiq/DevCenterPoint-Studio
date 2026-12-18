@@ -35,7 +35,15 @@ trait ProvidesPublicCmsPayload
                 $sections[$section->section_key][$section->block_key] = $decoded !== null ? $decoded : $section->content;
             }
 
-            $settings = SiteSetting::pluck('value', 'key');
+            $settings = SiteSetting::pluck('value', 'key')
+                ->except([
+                    'meta_capi_access_token',
+                    'meta_capi_test_event_code',
+                    'ga4_api_secret',
+                    'custom_tracking_scripts',
+                    'custom_head_scripts',
+                    'custom_body_scripts',
+                ]);
 
             $plans = [];
             if (($settings['show_pricing_on_site'] ?? 'false') === 'true') {

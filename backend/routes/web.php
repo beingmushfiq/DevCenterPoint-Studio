@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\CompanyProfileController;
+use App\Http\Controllers\FeedController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\NewsletterController;
@@ -29,8 +31,12 @@ Route::get('/blog/{post:slug}', [BlogController::class, 'show'])->name('blog.sho
 // Programmatic industry solution landing pages (Programmatic SEO & AEO)
 Route::get('/solutions/{solution:slug}', [\App\Http\Controllers\SolutionController::class, 'show'])->name('solutions.show');
 
-// XML sitemap & Dynamic LLM Context Endpoints (GEO & Search Agents)
+// ATS-friendly, print/PDF-ready Company Profile & Capability Statement
+Route::get('/company-profile', [CompanyProfileController::class, 'show'])->name('company-profile');
+
+// XML sitemap, RSS feed & Dynamic LLM Context Endpoints (SEO, AEO & GEO)
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+Route::get('/feed.xml', [FeedController::class, 'index'])->name('feed');
 Route::get('/llms.txt', [\App\Http\Controllers\LlmsTxtController::class, 'index'])->name('llms.txt');
 Route::get('/llms-full.txt', [\App\Http\Controllers\LlmsTxtController::class, 'full'])->name('llms.full');
 
@@ -128,6 +134,15 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     // Site Settings
     Route::get('/settings', [\App\Http\Controllers\Admin\AdminSettingController::class, 'index'])->name('settings.index');
     Route::post('/settings', [\App\Http\Controllers\Admin\AdminSettingController::class, 'update'])->name('settings.update');
+
+    // Tracking & Analytics (Meta Pixel, CAPI, GA4, GTM, Consent & Superadmin Custom Scripts)
+    Route::get('/tracking', [\App\Http\Controllers\Admin\AdminTrackingController::class, 'index'])->name('tracking.index');
+    Route::post('/tracking/providers', [\App\Http\Controllers\Admin\AdminTrackingController::class, 'updateProviders'])->name('tracking.providers');
+    Route::post('/tracking/test-event', [\App\Http\Controllers\Admin\AdminTrackingController::class, 'sendTestEvent'])->name('tracking.test');
+    Route::delete('/tracking/logs', [\App\Http\Controllers\Admin\AdminTrackingController::class, 'clearLogs'])->name('tracking.logs.clear');
+    Route::middleware('superadmin')->group(function () {
+        Route::post('/tracking/custom-scripts', [\App\Http\Controllers\Admin\AdminTrackingController::class, 'updateCustomScripts'])->name('tracking.scripts');
+    });
 
     // Header & Footer Appearance (raw code editing restricted to superadmins)
     Route::get('/appearance', [\App\Http\Controllers\Admin\AdminAppearanceController::class, 'index'])->name('appearance.index');

@@ -1,29 +1,8 @@
-import React, { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import {
-  ChevronDown,
-  Search,
-  CheckCircle2,
-  HelpCircle,
-  Cpu,
-  Users,
-  ShieldCheck,
-  Clock,
-  ArrowRight,
-  Maximize2,
-  Minimize2,
-  X
-} from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { ChevronDown, ArrowRight } from 'lucide-react';
 import { FAQ_DATA } from '../data/faq';
 import { FAQItem } from '../types';
 import { useCms } from '../Context/CmsContext';
-
-const categoryIconMap: Record<string, React.ElementType> = {
-  'Engineering & Process': Cpu,
-  'Engagement Models': Users,
-  'Security & IP': ShieldCheck,
-  'Post-Launch & SLAs': Clock,
-};
 
 interface FaqHeaderContent {
   badge?: string;
@@ -32,10 +11,10 @@ interface FaqHeaderContent {
 }
 
 const DEFAULT_FAQ_HEADER: FaqHeaderContent = {
-  badge: '08 — Methodology & Commitments',
+  badge: 'Common Questions',
   headline: 'Frequently Asked Questions',
   description:
-    'Direct answers regarding our engineering standards, sprint cadence, commercial models, IP ownership, and post-launch SLAs.',
+    'Straightforward answers on how we work, project ownership, timelines, and ongoing support.',
 };
 
 export const FAQSection: React.FC = () => {
@@ -61,242 +40,99 @@ export const FAQSection: React.FC = () => {
   }, [allFaqs]);
 
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [searchQuery, setSearchQuery] = useState<string>('');
-  const [expandedIds, setExpandedIds] = useState<Set<string>>(() => {
-    return new Set(['faq-1', 'faq-2']);
-  });
+  const [expandedId, setExpandedId] = useState<string | null>(allFaqs[0]?.id || null);
 
   const filteredFAQs = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
-    return allFaqs.filter((item) => {
-      const matchesCategory =
-        selectedCategory === 'All' || item.category === selectedCategory;
-
-      if (!matchesCategory) return false;
-      if (!query) return true;
-
-      const inQuestion = item.question.toLowerCase().includes(query);
-      const inAnswer = item.answer.toLowerCase().includes(query);
-      const inCategory = item.category.toLowerCase().includes(query);
-
-      return inQuestion || inAnswer || inCategory;
-    });
-  }, [allFaqs, selectedCategory, searchQuery]);
-
-  const toggleItem = (id: string) => {
-    setExpandedIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-      return next;
-    });
-  };
-
-  const handleExpandAll = () => {
-    setExpandedIds(new Set(filteredFAQs.map((f) => f.id)));
-  };
-
-  const handleCollapseAll = () => {
-    setExpandedIds(new Set());
-  };
-
-  const areAllExpanded =
-    filteredFAQs.length > 0 &&
-    filteredFAQs.every((item) => expandedIds.has(item.id));
+    if (selectedCategory === 'All') return allFaqs;
+    return allFaqs.filter((item) => item.category === selectedCategory);
+  }, [allFaqs, selectedCategory]);
 
   return (
     <section
       id="faq"
-      aria-label="Frequently Asked Questions"
-      className="py-20 sm:py-28 bg-[var(--bg-canvas)] text-[var(--text-primary)] border-t hairline-border relative transition-colors duration-300"
+      className="py-20 sm:py-24 bg-[var(--bg-canvas)] text-[#19232D] dark:text-[#E9E3D8] border-t hairline-border transition-colors duration-300"
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-subtle)] border hairline-border text-[var(--accent-primary)] font-mono text-xs font-medium">
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>{headerContent.badge || DEFAULT_FAQ_HEADER.badge}</span>
-          </div>
-
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="text-center space-y-3">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#D99B54]">
+            {headerContent.badge || DEFAULT_FAQ_HEADER.badge}
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#19232D] dark:text-[#E9E3D8]">
             {headerContent.headline || DEFAULT_FAQ_HEADER.headline}
           </h2>
-
-          <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+          <p className="text-base text-[#475569] dark:text-[#B8C2CC] leading-relaxed max-w-2xl mx-auto">
             {headerContent.description || DEFAULT_FAQ_HEADER.description}
           </p>
         </div>
 
-        {/* Value Proposition Highlights Bar */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <div className="p-4 rounded-xl editorial-card text-center">
-            <div className="text-[10px] font-mono font-bold text-[var(--accent-primary)] uppercase tracking-wider">
-              IP Ownership
-            </div>
-            <div className="text-sm font-bold text-[var(--text-primary)] mt-1">
-              100% Client Owned
-            </div>
+        {categories.length > 2 && (
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {categories.map((cat) => {
+              const isActive = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-4 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                    isActive
+                      ? 'bg-[#2E4AF9] text-white border-[#2E4AF9]'
+                      : 'bg-[var(--bg-subtle)] text-[#475569] dark:text-[#B8C2CC] border-[var(--border-hairline)] hover:text-[#19232D] dark:hover:text-[#E9E3D8]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
           </div>
-          <div className="p-4 rounded-xl editorial-card text-center">
-            <div className="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-              Code Quality
-            </div>
-            <div className="text-sm font-bold text-[var(--text-primary)] mt-1">
-              Strict Type Safety
-            </div>
-          </div>
-          <div className="p-4 rounded-xl editorial-card text-center">
-            <div className="text-[10px] font-mono font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider">
-              Core Stack
-            </div>
-            <div className="text-sm font-bold text-[var(--text-primary)] mt-1">
-              Laravel + React + PG
-            </div>
-          </div>
-          <div className="p-4 rounded-xl editorial-card text-center">
-            <div className="text-[10px] font-mono font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
-              Post-Launch SLA
-            </div>
-            <div className="text-sm font-bold text-[var(--text-primary)] mt-1">
-              30-Day Warranty
-            </div>
-          </div>
-        </div>
+        )}
 
-        {/* Filter Tabs & Search Bar */}
-        <div className="space-y-4">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            
-            {/* Category Filter Buttons */}
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
-              {categories.map((cat) => {
-                const isSelected = selectedCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-all cursor-pointer border hairline-border ${
-                      isSelected
-                        ? 'bg-[#121316] text-white dark:bg-white dark:text-[#121316] font-bold shadow-xs'
-                        : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                    }`}
-                  >
-                    <span>{cat}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Expand / Collapse Toggle */}
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={areAllExpanded ? handleCollapseAll : handleExpandAll}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border hairline-border text-xs font-semibold cursor-pointer"
-              >
-                {areAllExpanded ? (
-                  <>
-                    <Minimize2 className="w-3.5 h-3.5" />
-                    <span>Collapse All</span>
-                  </>
-                ) : (
-                  <>
-                    <Maximize2 className="w-3.5 h-3.5" />
-                    <span>Expand All</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-
-          {/* Search Input Bar */}
-          <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[var(--text-muted)]">
-              <Search className="w-4 h-4" />
-            </div>
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search engineering questions (e.g., 'IP ownership', 'Laravel', 'SLA')..."
-              className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-[var(--bg-surface)] border hairline-border text-[var(--text-primary)] placeholder-[var(--text-muted)] text-xs font-medium outline-none focus:border-[var(--accent-primary)]"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery('')}
-                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
-                title="Clear search"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Accordion List Container */}
         <div className="space-y-3">
-          {filteredFAQs.map((faq: FAQItem) => {
-            const isExpanded = expandedIds.has(faq.id);
-            const IconComponent = categoryIconMap[faq.category] || HelpCircle;
-
+          {filteredFAQs.map((item) => {
+            const isOpen = expandedId === item.id;
             return (
               <div
-                key={faq.id}
-                className={`rounded-xl transition-all border hairline-border editorial-card ${
-                  isExpanded ? 'ring-1 ring-[var(--accent-primary)]/30' : ''
-                }`}
+                key={item.id}
+                className="glass-panel rounded-2xl overflow-hidden transition-colors"
               >
                 <button
                   type="button"
-                  onClick={() => toggleItem(faq.id)}
-                  aria-expanded={isExpanded}
-                  className="w-full p-5 text-left flex items-start justify-between gap-4 cursor-pointer"
+                  onClick={() => setExpandedId(isOpen ? null : item.id)}
+                  aria-expanded={isOpen}
+                  className="w-full text-left px-6 py-5 flex items-center justify-between gap-4 cursor-pointer"
                 >
-                  <div className="space-y-1.5 flex-1 pr-2">
-                    <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
-                      {faq.category}
-                    </span>
-                    <h3 className="text-base font-bold text-[var(--text-primary)]">
-                      {faq.question}
-                    </h3>
-                  </div>
-
-                  <div
-                    className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                      isExpanded
-                        ? 'rotate-180 bg-[var(--accent-primary)] text-white'
-                        : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)] border hairline-border'
+                  <span className="text-base font-semibold text-[#19232D] dark:text-[#E9E3D8]">
+                    {item.question}
+                  </span>
+                  <ChevronDown
+                    className={`w-5 h-5 text-[#64748B] shrink-0 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 text-[#2E4AF9] dark:text-[#59BFD1]' : ''
                     }`}
-                  >
-                    <ChevronDown className="w-3.5 h-3.5" />
-                  </div>
+                  />
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isExpanded && (
-                    <motion.div
-                      key="content"
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-5 pb-5 pt-1 text-xs text-[var(--text-secondary)] leading-relaxed border-t hairline-border space-y-3">
-                        <p>{faq.answer}</p>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {isOpen && (
+                  <div className="px-6 pb-5 pt-0 text-sm sm:text-base text-[#475569] dark:text-[#B8C2CC] leading-relaxed border-t hairline-border/60">
+                    <div className="pt-4">{item.answer}</div>
+                  </div>
+                )}
               </div>
             );
           })}
         </div>
 
+        <div className="text-center pt-2">
+          <p className="text-sm text-[#475569] dark:text-[#B8C2CC]">
+            Have a specific question about your business or procurement process?{' '}
+            <a
+              href="/#contact"
+              className="inline-flex items-center gap-1 font-semibold text-[#2E4AF9] dark:text-[#59BFD1] hover:underline"
+            >
+              <span>Send us a message</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </p>
+        </div>
       </div>
     </section>
   );
